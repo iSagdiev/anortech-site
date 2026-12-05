@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="en" data-active="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy — ANOR-ID</title>
+<meta name="description" content="Privacy Policy of the “ANOR-ID” Platform (ANOR TECH LLC): how personal data are collected, processed, stored and transferred. Политика конфиденциальности · Maxfiylik siyosati.">
+<meta name="theme-color" content="#8B0037">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy — ANOR-ID">
+<meta property="og:description" content="How personal data of users of the “ANOR-ID” Platform are collected, processed, stored and transferred.">
+<link rel="icon" href="favicon/favicon.ico" sizes="any">
+<link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<link rel="manifest" href="favicon/site.webmanifest">
+<link rel="preload" as="image" href="anor-frame.png">
+<script>
+  /* Pick the language before first paint: ?lang= link > #anchor > saved choice > English. */
+  (function () {
+    var L = ['en', 'ru', 'uz'], pick = null;
+    try { var q = new URLSearchParams(location.search).get('lang'); if (L.indexOf(q) > -1) pick = q; } catch (e) {}
+    if (!pick) { var h = location.hash.slice(1).split('-')[0]; if (L.indexOf(h) > -1) pick = h; }
+    if (!pick) { try { var s = localStorage.getItem('anorid-policy-lang'); if (L.indexOf(s) > -1) pick = s; } catch (e) {} }
+    pick = pick || 'en'; /* default language */
+    document.documentElement.setAttribute('data-active', pick);
+    document.documentElement.lang = pick;
+  })();
+</script>
+<style>
+  :root {
+    --brand-900: #5D0025;
+    --brand-800: #74002E;
+    --brand-700: #8B0037;
+    --brand-600: #A6143C;
+    --brand-500: #C42940;
+    --brand-400: #D2485A;
+    --brand-200: #F1CCD8;
+    --brand-100: #F8E4EB;
+    --brand-50:  #FCF4F7;
+    --grad: linear-gradient(120deg, #8B0037 0%, #A6143C 50%, #C42940 100%);
+    --grad-soft: linear-gradient(120deg, #FCF4F7 0%, #FBEFF2 100%);
+
+    --ink: #241B20;
+    --ink-2: #4B3F46;
+    --muted: #7A6C74;
+    --line: #EFE3E8;
+    --bg: #FFFFFF;
+    --bg-soft: #FCF8FA;
+
+    --header-h: 68px;
+    --radius: 18px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+
+  /* ---------- base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.7 var(--font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--brand-700); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--brand-500); }
+  :focus-visible { outline: 3px solid rgba(196, 41, 64, .45); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--brand-100); color: var(--brand-900); }
+
+  html[data-active="ru"] [data-l]:not([data-l="ru"]),
+  html[data-active="en"] [data-l]:not([data-l="en"]),
+  html[data-active="uz"] [data-l]:not([data-l="uz"]) { display: none !important; }
+
+  .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: #fff; color: var(--brand-700); padding: 10px 16px; border-radius: 10px; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
+  }
+  .skip:focus { top: 12px; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    height: var(--header-h);
+    transition: background-color .25s ease, box-shadow .25s ease, -webkit-backdrop-filter .25s ease, backdrop-filter .25s ease;
+  }
+  .topbar .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.125rem; letter-spacing: -.01em; }
+  .brand:hover { color: inherit; }
+  .brand img { width: 38px; height: 38px; }
+  .brand .logo-color { display: none; }
+  .topbar.solid {
+    background: rgba(255, 255, 255, .88);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+    box-shadow: 0 1px 0 var(--line), 0 6px 24px -12px rgba(93, 0, 37, .18);
+  }
+  .topbar.solid .brand { color: var(--ink); }
+  .topbar.solid .logo-white { display: none; }
+  .topbar.solid .logo-color { display: block; }
+  .progress {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: var(--grad); transform-origin: 0 50%; transform: scaleX(0);
+    opacity: 0; transition: opacity .25s ease;
+  }
+  .topbar.solid .progress { opacity: 1; }
+
+  .lang {
+    display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px;
+    background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28);
+  }
+  .lang button {
+    appearance: none; border: 0; margin: 0; cursor: pointer;
+    background: transparent; color: #fff;
+    font: 600 .875rem/1 var(--font); letter-spacing: .04em;
+    padding: 9px 14px; border-radius: 999px; min-width: 48px;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .lang button:hover { background: rgba(255, 255, 255, .16); }
+  .lang button[aria-pressed="true"] { background: #fff; color: var(--brand-700); }
+  .topbar.solid .lang { background: var(--brand-50); border-color: var(--line); }
+  .topbar.solid .lang button { color: var(--ink-2); }
+  .topbar.solid .lang button:hover { background: var(--brand-100); }
+  .topbar.solid .lang button[aria-pressed="true"] { background: var(--grad); color: #fff; }
+
+  /* ---------- hero (uses the brand frame) ---------- */
+  .hero {
+    position: relative; color: #fff; overflow: hidden;
+    /* the frame is pinned to the right; its left edge is a flat #8B0037, so the fill is seamless */
+    background: #8B0037 url("anor-frame.png") right bottom / auto 122% no-repeat;
+    padding: calc(var(--header-h) + 64px) 0 112px;
+  }
+  .hero .container { position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px 6px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .26);
+    font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.22); }
+  .hero h1 {
+    margin: 22px 0 14px; max-width: 16ch;
+    font-size: clamp(2.125rem, 5vw, 3.5rem); line-height: 1.08; font-weight: 800; letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .hero .sub {
+    margin: 0; max-width: 44ch;
+    font-size: clamp(1.0625rem, 1.7vw, 1.3125rem); line-height: 1.5; color: rgba(255, 255, 255, .88);
+    text-wrap: pretty;
+  }
+
+  /* ---------- white sheet with content ---------- */
+  .sheet {
+    position: relative; z-index: 1; margin-top: -44px;
+    background: var(--bg); border-radius: 32px 32px 0 0;
+    padding: 56px 0 24px;
+  }
+  .layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 64px; align-items: start; }
+
+  /* table of contents */
+  .toc-wrap { position: sticky; top: calc(var(--header-h) + 24px); max-height: calc(100vh - var(--header-h) - 48px); overflow: auto; scrollbar-width: thin; }
+  .toc summary {
+    list-style: none; cursor: default;
+    font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    padding: 0 12px 12px;
+  }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .toc a {
+    position: relative; display: flex; gap: 10px;
+    padding: 8px 12px; margin-left: -2px; border-left: 2px solid transparent;
+    color: var(--ink-2); text-decoration: none; font-size: .875rem; line-height: 1.4;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+  }
+  .toc a:hover { color: var(--brand-700); background: var(--bg-soft); }
+  .toc a .n { flex: none; min-width: 1.1em; font-weight: 700; color: var(--brand-500); font-variant-numeric: tabular-nums; }
+  .toc a[aria-current="true"] { color: var(--brand-700); background: var(--brand-50); border-left-color: var(--brand-600); font-weight: 600; }
+
+  /* document */
+  .doc { max-width: 780px; min-width: 0; }
+  .doc p { margin: 0 0 1em; text-wrap: pretty; }
+  .preamble { padding-bottom: 8px; }
+  .preamble p:first-child { font-size: 1.125rem; color: var(--ink); }
+  .preamble p { color: var(--ink-2); }
+
+  .sec { padding-top: 40px; margin-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 16px); }
+  .sec h2 {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin: 0 0 24px; font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.25; font-weight: 750; letter-spacing: -.015em;
+    text-wrap: balance;
+  }
+  .sec h2 .num {
+    flex: none; display: grid; place-items: center;
+    width: 44px; height: 44px; margin-top: -4px; border-radius: 14px;
+    background: var(--grad); color: #fff; font-size: 1.125rem; font-weight: 800;
+    box-shadow: 0 10px 22px -10px rgba(139, 0, 55, .65);
+  }
+
+  .clause { position: relative; padding-left: 3.4em; }
+  .clause .cn { position: absolute; left: 0; top: 0; font-weight: 700; color: var(--brand-600); font-variant-numeric: tabular-nums; }
+
+  /* definitions (section 1) */
+  .defs { margin: 0 0 8px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .defs .def { padding: 18px 22px; }
+  .defs .def + .def { border-top: 1px solid var(--line); }
+  .defs .def:nth-child(even) { background: var(--bg-soft); }
+  .defs dt { font-weight: 700; color: var(--brand-700); margin-bottom: 4px; line-height: 1.45; }
+  .defs dd { margin: 0; color: var(--ink-2); }
+
+  /* purposes with bold leads (section 4) */
+  .leads { list-style: none; margin: 4px 0 20px; padding: 0; display: grid; gap: 10px; }
+  .leads li { position: relative; padding: 14px 18px 14px 50px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-2); }
+  .leads li::before {
+    content: ""; position: absolute; left: 18px; top: 19px; width: 18px; height: 18px; border-radius: 6px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat,
+      var(--grad);
+  }
+  .leads strong { color: var(--ink); font-weight: 700; }
+
+  /* bullet lists */
+  .bullets { list-style: none; margin: -4px 0 20px; padding: 0 0 0 3.4em; }
+  .bullets li { position: relative; padding-left: 22px; margin: 6px 0; color: var(--ink-2); }
+  .bullets li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); }
+
+  /* numbered procedure steps (5.2.x / 5.3.x) */
+  .steps { list-style: none; margin: 4px 0 24px; padding: 0 0 0 3.4em; }
+  .steps li { position: relative; padding: 0 0 18px 74px; color: var(--ink-2); }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li:not(:last-child)::before {
+    content: ""; position: absolute; left: 28px; top: 34px; bottom: 4px; width: 2px; border-radius: 2px;
+    background: linear-gradient(var(--brand-200), var(--brand-100));
+  }
+  .steps .sn {
+    position: absolute; left: 0; top: 0; width: 58px; height: 30px; border-radius: 999px;
+    display: grid; place-items: center;
+    background: var(--brand-50); border: 1px solid var(--brand-200); color: var(--brand-700);
+    font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .01em;
+  }
+
+  /* contacts */
+  .contacts {
+    margin: 8px 0 0; padding: 26px 28px; border-radius: 22px; position: relative; overflow: hidden;
+    background: var(--grad-soft); border: 1px solid var(--brand-100);
+    display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 28px;
+  }
+  .contacts::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--grad); }
+  .contacts dt { color: var(--muted); font-size: .875rem; font-weight: 600; padding-top: 2px; }
+  .contacts dd { margin: 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .contacts a { text-decoration: none; }
+  .contacts a:hover { text-decoration: underline; }
+
+  /* ---------- footer ---------- */
+  .footer { margin-top: 72px; background: var(--grad); color: rgba(255, 255, 255, .9); }
+  .footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 36px; padding-bottom: 36px; }
+  .footer .brand { color: #fff; }
+  .footer .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9375rem; }
+  .footer a { color: #fff; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; color: #fff; }
+
+  /* ---------- back to top ---------- */
+  .to-top {
+    position: fixed; right: 24px; bottom: 24px; z-index: 40;
+    width: 48px; height: 48px; border-radius: 16px; border: 0; cursor: pointer;
+    background: var(--grad); color: #fff; display: grid; place-items: center;
+    box-shadow: 0 12px 28px -10px rgba(139, 0, 55, .7);
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top svg { width: 20px; height: 20px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1023px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .toc-wrap { position: static; max-height: none; overflow: visible; margin-bottom: 8px; }
+    .toc { border: 1px solid var(--line); border-radius: 16px; background: var(--bg-soft); }
+    .toc summary {
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px; font-size: .8125rem; color: var(--ink-2);
+    }
+    .toc summary::after {
+      content: ""; width: 9px; height: 9px; margin-right: 4px;
+      border-right: 2px solid var(--brand-600); border-bottom: 2px solid var(--brand-600);
+      transform: rotate(45deg) translateY(-3px); transition: transform .2s ease;
+    }
+    .toc[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+    .toc ol { border-left: 0; padding: 0 8px 10px; }
+    .toc a { border-left: 0; margin-left: 0; border-radius: 10px; }
+    .doc { max-width: none; }
+  }
+  @media (max-width: 640px) {
+    :root { --header-h: 60px; }
+    body { font-size: 16px; line-height: 1.68; }
+    .container { padding: 0 16px; }
+    .brand { font-size: 1rem; gap: 8px; }
+    .brand img { width: 32px; height: 32px; }
+    .lang button { padding: 8px 10px; min-width: 40px; font-size: .8125rem; }
+    .hero { padding: calc(var(--header-h) + 36px) 0 84px; background-size: auto 112%; background-position: right -70px bottom; }
+    .sheet { border-radius: 24px 24px 0 0; margin-top: -32px; padding-top: 28px; }
+    .sec { padding-top: 28px; margin-top: 24px; }
+    .sec h2 { gap: 12px; }
+    .sec h2 .num { width: 38px; height: 38px; border-radius: 12px; font-size: 1rem; margin-top: -3px; }
+    .clause { padding-left: 0; }
+    .clause .cn { position: static; margin-right: .3em; }
+    .bullets, .steps { padding-left: 0; }
+    .steps li { padding-left: 66px; }
+    .steps .sn { width: 52px; }
+    .steps li:not(:last-child)::before { left: 25px; }
+    .defs .def { padding: 16px; }
+    .leads li { padding: 12px 14px 12px 44px; }
+    .leads li::before { left: 14px; top: 17px; }
+    .contacts { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 22px 20px 22px 24px; }
+    .contacts dd + dt { margin-top: 12px; }
+    .to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+
+  /* ---------- print ---------- */
+  @media print {
+    @page { margin: 18mm 16mm; }
+    body { font-size: 10.5pt; line-height: 1.5; color: #000; }
+    .topbar, .toc-wrap, .to-top, .skip { display: none !important; }
+    .hero { background: none; color: #000; padding: 0 0 12pt; }
+    .eyebrow { display: none; }
+    .hero .sub { color: #333; }
+    .sheet { margin: 0; padding: 0; border-radius: 0; }
+    .layout { display: block; }
+    .sec { break-inside: auto; page-break-before: auto; }
+    .sec h2 { break-after: avoid; }
+    .sec h2 .num { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .footer { background: none; color: #000; margin-top: 16pt; border-top: 1px solid #ccc; }
+    .footer .brand, .footer a { color: #000; }
+    .footer .logo-white { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">
+  <span data-l="ru">Перейти к тексту</span><span data-l="en">Skip to content</span><span data-l="uz">Matnga oʻtish</span>
+</a>
+
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Anor ID">
+      <img class="logo-white" src="svg/anorid-logo-mono-white.svg" alt="" width="38" height="38">
+      <img class="logo-color" src="svg/anorid-logo-light.svg" alt="" width="38" height="38">
+      <span>Anor ID</span>
+    </a>
+    <div class="lang" role="group" aria-label="Язык / Language / Til">
+      <button type="button" data-set-lang="en" lang="en" aria-pressed="true" title="English">EN</button>
+      <button type="button" data-set-lang="ru" lang="ru" aria-pressed="false" title="Русский">RU</button>
+      <button type="button" data-set-lang="uz" lang="uz" aria-pressed="false" title="Oʻzbekcha">UZ</button>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <div data-l="en" lang="en">
+      <span class="eyebrow">Legal information</span>
+      <h1>Privacy Policy</h1>
+      <p class="sub">on the Protection and Processing of Personal Data of Users of the “ANOR-ID” Platform</p>
+    </div>
+    <div data-l="ru" lang="ru">
+      <span class="eyebrow">Правовая информация</span>
+      <h1>Политика конфиденциальности</h1>
+      <p class="sub">о защите и обработке персональных данных пользователей Платформы «ANOR-ID»</p>
+    </div>
+    <div data-l="uz" lang="uz">
+      <span class="eyebrow">Huquqiy maʼlumot</span>
+      <h1>Maxfiylik siyosati</h1>
+      <p class="sub">«ANOR-ID» Platformasi foydalanuvchilarining shaxsga doir maʼlumotlarini himoya qilish va qayta ishlash toʻgʻrisida</p>
+    </div>
+  </div>
+</section>
+
+<div class="sheet">
+  <div class="container layout">
+    <aside class="toc-wrap">
+      <details class="toc" data-l="en" open>
+        <summary>Contents</summary>
+        <nav aria-label="Contents"><ol>
+          <li><a href="#en-s1"><span class="n">1</span><span>Terms and Definitions</span></a></li>
+          <li><a href="#en-s2"><span class="n">2</span><span>General Provisions</span></a></li>
+          <li><a href="#en-s3"><span class="n">3</span><span>Information about Users Collected and Processed by the Platform</span></a></li>
+          <li><a href="#en-s4"><span class="n">4</span><span>Purposes of the Collection and Processing of Personal Data</span></a></li>
+          <li><a href="#en-s5"><span class="n">5</span><span>Conditions for the Processing of Personal Data and Their Transfer to Third Parties</span></a></li>
+          <li><a href="#en-s6"><span class="n">6</span><span>Modification, Updating and Deletion of Personal Data and Access Thereto</span></a></li>
+          <li><a href="#en-s7"><span class="n">7</span><span>Personal Data Protection Measures</span></a></li>
+          <li><a href="#en-s8"><span class="n">8</span><span>Amendments to the Policy and Applicable Law</span></a></li>
+          <li><a href="#en-s9"><span class="n">9</span><span>Interaction with Users and Contact Details</span></a></li>
+        </ol></nav>
+      </details>
+      <details class="toc" data-l="ru" open>
+        <summary>Содержание</summary>
+        <nav aria-label="Содержание"><ol>
+          <li><a href="#ru-s1"><span class="n">1</span><span>Термины и определения</span></a></li>
+          <li><a href="#ru-s2"><span class="n">2</span><span>Общие положения</span></a></li>
+          <li><a href="#ru-s3"><span class="n">3</span><span>Сведения о Пользователях, собираемые и обрабатываемые Платформой</span></a></li>
+          <li><a href="#ru-s4"><span class="n">4</span><span>Цели сбора и обработки персональных данных</span></a></li>
+          <li><a href="#ru-s5"><span class="n">5</span><span>Условия обработки персональных данных и их передачи третьим лицам</span></a></li>
+          <li><a href="#ru-s6"><span class="n">6</span><span>Изменение, обновление, удаление персональных данных и доступ к ним</span></a></li>
+          <li><a href="#ru-s7"><span class="n">7</span><span>Меры по защите персональных данных</span></a></li>
+          <li><a href="#ru-s8"><span class="n">8</span><span>Изменения Политики и применимое законодательство</span></a></li>
+          <li><a href="#ru-s9"><span class="n">9</span><span>Взаимодействие с Пользователями и контактные данные</span></a></li>
+        </ol></nav>
+      </details>
+      <details class="toc" data-l="uz" open>
+        <summary>Mundarija</summary>
+        <nav aria-label="Mundarija"><ol>
+          <li><a href="#uz-s1"><span class="n">1</span><span>Atamalar va taʼriflar</span></a></li>
+          <li><a href="#uz-s2"><span class="n">2</span><span>Umumiy qoidalar</span></a></li>
+          <li><a href="#uz-s3"><span class="n">3</span><span>Platforma tomonidan yigʻiladigan va qayta ishlanadigan Foydalanuvchilar toʻgʻrisidagi maʼlumotlar</span></a></li>
+          <li><a href="#uz-s4"><span class="n">4</span><span>Shaxsga doir maʼlumotlarni yigʻish va qayta ishlash maqsadlari</span></a></li>
+          <li><a href="#uz-s5"><span class="n">5</span><span>Shaxsga doir maʼlumotlarni qayta ishlash va ularni uchinchi shaxslarga uzatish shartlari</span></a></li>
+          <li><a href="#uz-s6"><span class="n">6</span><span>Shaxsga doir maʼlumotlarni oʻzgartirish, yangilash, oʻchirish va ularga kirish</span></a></li>
+          <li><a href="#uz-s7"><span class="n">7</span><span>Shaxsga doir maʼlumotlarni himoya qilish choralari</span></a></li>
+          <li><a href="#uz-s8"><span class="n">8</span><span>Siyosatga oʻzgartirishlar kiritish va qoʻllaniladigan qonunchilik</span></a></li>
+          <li><a href="#uz-s9"><span class="n">9</span><span>Foydalanuvchilar bilan oʻzaro munosabatlar va bogʻlanish maʼlumotlari</span></a></li>
+        </ol></nav>
+      </details>
+    </aside>
+    <main id="content" tabindex="-1">
+      <article class="doc" data-l="en" lang="en">
+        <div class="preamble">
+          <p>This Privacy Policy (hereinafter — the “Policy”) is an official document of the Limited Liability Company “ANOR TECH” (Tashkent, Republic of Uzbekistan) (hereinafter — the “Operator”, “ANOR TECH”) and determines the procedure for the collection, processing, storage, use, transfer, updating, depersonalisation, blocking and destruction of the personal data of natural persons using the “ANOR-ID” Platform. This Policy applies to all information that the Operator and/or its partners obtain about a natural person (hereinafter — the “User”) in the course of the use of the “ANOR-ID” Platform, as well as in the course of the Operator’s performance of any other agreements and contracts aimed at the provision of services to the User.</p>
+          <p>The “ANOR-ID” Platform is intended for the identification, authentication and verification of Users and for arranging, on the User’s instruction, the exchange of the User’s personal data between the Operator, the state system “MyID” and the Operator’s Partners. Personal data are processed in the following order: the User enters a mobile telephone number in the Operator’s Platform and confirms it by means of a one-time password (OTP), and also grants consent to the processing and transfer of personal data in the “ANOR-ID” application and/or in the ONEID system; thereafter the Operator sends a request to the state system “MyID” in order to confirm that the personal data are up to date and in order for the User to undergo biometric identification. The User undergoes identification directly in the “MyID” system. Upon receipt of confirmation, the Operator sends the identification result and the User’s personal data to the Partner from whom the User wishes to obtain a service, to the extent necessary to simplify the User’s registration, identification and identity confirmation in the Partner’s application (service).</p>
+          <p>Pursuant to a separate instruction of the User, expressed by the User through the “ANOR-ID” application, the Operator also requests and obtains up-to-date personal data of the User from other Partners to whom the User has previously provided the User’s personal data, for the purpose of their subsequent transfer to the Partner with whom the User wishes to undergo identification, as well as for the purpose of updating the User’s personal data held by Partners. Such actions are performed exclusively on the basis of the User’s consent and instruction, given in the “ANOR-ID” application.</p>
+          <p>The Operator does not store the User’s personal data after the purposes of their processing have been achieved, including after the data have been transferred to the Partner, except where their further storage is expressly provided for by the legislation of the Republic of Uzbekistan.</p>
+          <p>The User consents to the processing of the User’s personal data, as well as to their transfer to, and receipt from, the “MyID” system and the Operator’s Partners on the terms set out in this Policy.</p>
+          <p>Before beginning to use the “ANOR-ID” Platform, the User must grant consent to the processing of personal data in the “ANOR-ID” application and/or in the ONEID system and must carefully review the terms of this Policy. By beginning to use the Platform, by confirming the telephone number with a one-time password (OTP) and by placing the corresponding mark (consent) in the form, the User expresses the User’s full and unconditional agreement with the terms of this Policy and consent to the processing of the User’s personal data on the terms set out therein.</p>
+        </div>
+        <section class="sec" id="en-s1" data-n="1" aria-labelledby="en-s1-h">
+          <h2 id="en-s1-h"><span class="num" aria-hidden="true">1</span><span>Terms and Definitions</span></h2>
+          <dl class="defs">
+            <div class="def"><dt>The “ANOR-ID” Platform (hereinafter — the “Platform”, the “Service”)</dt><dd>the hardware and software complex of ANOR TECH ensuring the identification, authentication and verification of the User’s identity, the collection and processing of the User’s personal data, the sending of a request to the state system “MyID”, the receipt of identification confirmation, as well as the sending of requests and the exchange of the User’s personal data between the Operator, the “MyID” system and Partners for the purposes of identification, verification and the User’s obtaining of access to the services of ANOR TECH’s Partners.</dd></div>
+            <div class="def"><dt>Operator</dt><dd>the Limited Liability Company “ANOR TECH” — a legal entity acting as the owner and operator of a personal data base (Article 4 of the Law of the Republic of Uzbekistan “On Personal Data”), which organises and/or carries out the processing of personal data, and which also determines the purposes of the processing of personal data, the composition of the personal data to be processed and the actions performed with personal data.</dd></div>
+            <div class="def"><dt>User</dt><dd>a natural person using the “ANOR-ID” Platform for the purposes of identification, verification and obtaining access to the services of ANOR TECH’s Partners.</dd></div>
+            <div class="def"><dt>Account (profile)</dt><dd>the aggregate of the User’s data in the Platform, created upon registration and ensuring the identification of the User and access to the functionality of the Platform; access to the account is protected by the User’s password.</dd></div>
+            <div class="def"><dt>Identification</dt><dd>the aggregate of measures for establishing the identity of the User on the basis of identity documents and/or information contained in state information systems, including in the “MyID” system.</dd></div>
+            <div class="def"><dt>Authentication</dt><dd>verification that the identifier presented by the User belongs to the User (confirmation of authenticity), including by means of a one-time password (OTP) and/or the account password.</dd></div>
+            <div class="def"><dt>Verification (confirmation)</dt><dd>verification of the accuracy and currency of personal data and confirmation that they belong to the User, carried out by means of the Operator sending a request to the “MyID” system and the User undergoing identification in the “MyID” system.</dd></div>
+            <div class="def"><dt>One-time password (OTP)</dt><dd>a unique numeric code sent to the User at the mobile telephone number specified by the User, serving to confirm that the number belongs to the User; a limited number of attempts to enter the OTP is permitted (up to three attempts).</dd></div>
+            <div class="def"><dt>Password</dt><dd>a secret sequence of characters set by the User and used for authentication and for protecting access to the account; the password is stored by the Operator exclusively in an irreversibly transformed (hashed) form.</dd></div>
+            <div class="def"><dt>Hashing</dt><dd>the process of irreversible cryptographic transformation of the User’s personal data, including of a stable combination of several items of personal data, into a unique value of fixed length (the hash value), which does not allow the original data to be restored. The Operator applies hashing to store the User’s password, as well as to generate hash values of stable combinations of personal data used exclusively for searching for and unambiguously identifying the User in the Platform’s database and for checking that personal data are current and complete without disclosing the data themselves, including upon repeat identification of the User and upon the exchange of data with Partners; the composition of the combinations of personal data used is not disclosed, in order to protect the User against compromise of the data. Hash values do not allow the original personal data to be restored, are not stored by the Operator in clear form and are not available for viewing by the Operator.</dd></div>
+            <div class="def"><dt>Cache (caching of session data)</dt><dd>the temporary storage of the User’s personal data in the operational (temporary) memory of the Platform for the period necessary exclusively for their transfer to the Partner; after the data have been transferred to the Partner, the cache is to be cleared.</dd></div>
+            <div class="def"><dt>“MyID”</dt><dd>the state system for remote biometric identification of natural persons of the Republic of Uzbekistan, to which the Operator sends a request and in which the User undergoes identification in order to confirm that personal data are current and in order to perform biometric identification of the User.</dd></div>
+            <div class="def"><dt>ONEID</dt><dd>the unified identification system by means of which the User may grant consent to the processing and transfer of the User’s personal data to the Operator, applied alongside the granting of consent directly in the “ANOR-ID” application.</dd></div>
+            <div class="def"><dt>Authorised state body</dt><dd>the State Personalisation Centre under the Cabinet of Ministers of the Republic of Uzbekistan — the authorised state body in the field of personal data, which exercises state control over compliance with personal data legislation and maintains the State Register of Personal Data Bases (Article 8 of the Law of the Republic of Uzbekistan “On Personal Data”).</dd></div>
+            <div class="def"><dt>Partner</dt><dd>a legal entity or individual entrepreneur which is in contractual relations with ANOR TECH, from whom the User wishes to obtain a service and to whom the Operator transfers the identification confirmation and the User’s personal data for the purpose of simplifying the User’s registration, identification and confirmation in the Partner’s applications (services) and the generation of documents (contracts), and likewise a Partner to whom the User has previously provided the User’s personal data and from whom the Operator, on the User’s instruction, requests up-to-date personal data or with whom the Operator updates such data.</dd></div>
+            <div class="def"><dt>PINFL</dt><dd>the personal identification number of a natural person — a single unique identifier consisting of 14 digits, used for identifying a person in the provision of state, banking and other services.</dd></div>
+            <div class="def"><dt>Personal data</dt><dd>information recorded on an electronic, paper and/or other tangible medium relating to a particular natural person or making it possible to identify such person, provided by the User or obtained by the Operator in accordance with the established procedure.</dd></div>
+            <div class="def"><dt>Biometric data</dt><dd>information characterising the physiological and biological features of the User (including a facial image), on the basis of which the User’s biometric identification is carried out in the “MyID” system.</dd></div>
+            <div class="def"><dt>Consent of the personal data subject</dt><dd>the voluntary, specific, informed and conscious expression of the will of the User, by which the User permits the processing of the User’s personal data, their transfer to the Operator’s Partners and their receipt from Partners, and also instructs the Operator to perform the corresponding actions; consent is expressed in electronic form by confirming the telephone number with a one-time password (OTP) and by placing a consent mark in the “ANOR-ID” application and/or in the ONEID system, including in respect of the processing of biometric data in the “MyID” system (Articles 21 and 26 of the Law of the Republic of Uzbekistan “On Personal Data”).</dd></div>
+            <div class="def"><dt>Processing of personal data</dt><dd>one action or a set of actions carried out by the Operator on the basis of consent and/or an instruction obtained in advance from the User, comprising the collection of the User’s personal data, their temporary storage (caching), the sending of a request to the “MyID” system, the confirmation (verification) of data, including biometric data, in the “MyID” system, the request for and receipt of up-to-date personal data from Partners, the updating of personal data held by Partners, as well as the transfer of the confirmation result and of personal data to the Operator’s Partner. The Operator does not store the User’s personal data after the purposes of their processing have been achieved, including after the data have been transferred to the Partner; personal data obtained from the “MyID” system and from Partners are placed in temporary storage (cache) and are deleted after their transfer to the Partner. For the functioning of the account, the Operator retains only the User’s mobile telephone number, as well as, in irreversibly hashed form, the password and the hash values of stable combinations of personal data. Further storage of individual data is possible exclusively in the cases expressly provided for by the legislation of the Republic of Uzbekistan.</dd></div>
+            <div class="def"><dt>Recipient of personal data</dt><dd>a legal entity (including the “MyID” system, Partners, state bodies) to which the User’s personal data are transferred in accordance with this Policy and with legislation and which is obliged to ensure their confidentiality and protection.</dd></div>
+            <div class="def"><dt>Third party</dt><dd>state bodies, the “MyID” system, Partners, service providers and any other person which is not the Operator or the User but which is involved in the identification, verification, processing of personal data or the provision of services to the User.</dd></div>
+            <div class="def"><dt>Electronic notification</dt><dd>a brief notification in a standard form sent by the Platform to the User’s mobile device (SMS, PUSH message) and/or to the User’s e-mail address via the Internet and/or mobile communications.</dd></div>
+          </dl>
+        </section>
+        <section class="sec" id="en-s2" data-n="2" aria-labelledby="en-s2-h">
+          <h2 id="en-s2-h"><span class="num" aria-hidden="true">2</span><span>General Provisions</span></h2>
+          <p class="clause"><span class="cn">2.1.</span> This Policy establishes the procedure for the processing and protection of the personal data of Users undergoing identification and verification by means of the “ANOR-ID” Platform, and has been developed in accordance with the Law of the Republic of Uzbekistan and other regulatory legal acts of the Republic of Uzbekistan.</p>
+          <p class="clause"><span class="cn">2.2.</span> The processing of the User’s personal data is carried out by the Operator on the basis of the User’s consent and/or instruction, for the purposes of the performance of a contract (the User Agreement) to which the User is a party, or of taking measures at the User’s request prior to the conclusion of such a contract, as well as in the other cases provided for by Article 18 of the Law of the Republic of Uzbekistan “On Personal Data”.</p>
+          <p class="clause"><span class="cn">2.3.</span> By confirming the mobile telephone number with a one-time password (OTP) and independently placing a mark in the corresponding form of the Platform, and also by granting consent in the ONEID system, the User expresses the User’s full agreement with the terms of this Policy and consent to the processing, transfer and receipt of the User’s personal data by the Operator, the “MyID” system and ANOR TECH’s Partners for the purposes provided for by this Policy.</p>
+          <p class="clause"><span class="cn">2.4.</span> The User consents to the transfer of personal data, including data transferred by the User personally to ANOR TECH, as well as to the receipt of personal data from the “MyID” system and from Partners within the framework of the User Agreement and this Policy, and to the further transfer of such data to Partners for the purposes of the User’s identification and verification in Partners’ applications and the generation of documents.</p>
+          <p class="clause"><span class="cn">2.5.</span> The User instructs the Operator, at the User’s request made in the “ANOR-ID” application, to send requests to other Partners to whom the User has previously provided the User’s personal data, to obtain up-to-date personal data from them and to transfer such data to the Partner with whom the User wishes to undergo identification, as well as to update (bring up to date) the User’s personal data held by Partners. The said actions are performed exclusively pursuant to the User’s consent and instruction expressed through the “ANOR-ID” application.</p>
+          <p class="clause"><span class="cn">2.6.</span> The Operator does not store the User’s personal data after the purposes of their processing have been achieved. The period of storage of personal data is limited to the achievement of the purposes of their collection and processing (including the transfer of the data to the Partner), but shall not extend beyond the moment when the User sends a withdrawal of consent to the processing of personal data. Upon achievement of the purposes of processing, and likewise upon receipt of a withdrawal of consent, personal data are subject to destruction, except where their further storage is expressly provided for by the legislation of the Republic of Uzbekistan.</p>
+          <p class="clause"><span class="cn">2.7.</span> Personal data obtained by the Operator from the “MyID” system and from Partners for the purposes of their transfer to a Partner are placed in temporary storage (cache) for the period necessary exclusively for the transfer of the data to the Partner. After the data have been transferred to the Partner, the cache containing the personal data is to be cleared.</p>
+          <p class="clause"><span class="cn">2.8.</span> The Operator carries out automated processing of the User’s personal data by means of the Platform. Decisions relating to identification and verification may be taken automatically on the basis of algorithms and data analysis. This approach is applied, in particular, for:</p>
+          <ul class="bullets">
+            <li>detecting and preventing fraudulent actions and protecting the User against financial losses;</li>
+            <li>automatically sending a request to the “MyID” system and processing the identity confirmation result obtained;</li>
+            <li>searching for the User in the Platform’s database and checking that the data are current on the basis of the hash values of personal data.</li>
+          </ul>
+          <p class="clause"><span class="cn">2.9.</span> Automated processing of personal data, including decision-making based solely on automated processing, is carried out on the basis of the User’s consent expressed in electronic form and/or for the purposes of performing the User Agreement. The Operator explains to the User the procedure for taking such decisions and their possible legal consequences.</p>
+          <p class="clause"><span class="cn">2.10.</span> The User has the right to object to a decision taken solely on the basis of automated processing of the User’s personal data which affects the User’s rights and legitimate interests. The Operator shall consider such objection and notify the User of the results of its consideration in writing within 10 (ten) days.</p>
+          <p class="clause"><span class="cn">2.11.</span> In the event of withdrawal of consent to the processing of personal data, including by automated means, the provision of the Platform’s services becomes impossible, and the User is obliged to cease any use of the Platform.</p>
+        </section>
+        <section class="sec" id="en-s3" data-n="3" aria-labelledby="en-s3-h">
+          <h2 id="en-s3-h"><span class="num" aria-hidden="true">3</span><span>Information about Users Collected and Processed by the Platform</span></h2>
+          <p class="clause"><span class="cn">3.1.</span> For the purposes of this Policy, the User’s personal information means the following categories of data.</p>
+          <p class="clause"><span class="cn">3.2.</span> Personal data provided by the User independently upon registration, identification and use of the Platform:</p>
+          <ul class="bullets">
+            <li>mobile telephone number (provided by the User in order to commence identification);</li>
+            <li>one-time password (OTP) confirming that the number belongs to the User;</li>
+            <li>date of birth;</li>
+            <li>personal identification number of a natural person (PINFL);</li>
+            <li>account password (stored exclusively in hashed form).</li>
+          </ul>
+          <p class="clause"><span class="cn">3.3.</span> Personal data obtained by the Operator from the “MyID” system following identification and verification, as well as from Partners on the User’s instruction:</p>
+          <ul class="bullets">
+            <li>surname, first name, patronymic (full name);</li>
+            <li>date and place of birth;</li>
+            <li>type, series and number of the identity document (passport data);</li>
+            <li>personal identification number of a natural person (PINFL);</li>
+            <li>mobile telephone number;</li>
+            <li>address (region, city, district, street, postal code, mahalla (citizens’ self-government body)).</li>
+          </ul>
+          <p class="clause"><span class="cn">3.4.</span> Biometric data processed upon confirmation of identity through the “MyID” system:</p>
+          <ul class="bullets">
+            <li>facial image (photograph) captured by the device camera for face recognition;</li>
+            <li>the biometric matching result returned by the “MyID” system.</li>
+          </ul>
+          <p>Biometric data are processed exclusively for the purposes of identification and verification and are stored and processed in the “MyID” system of the authorised state body within the territory of the Republic of Uzbekistan in accordance with the legislation of the Republic of Uzbekistan. The Operator does not store the User’s biometric data.</p>
+          <p class="clause"><span class="cn">3.5.</span> Service (technical) data generated by the Platform: hash values of personal data, identification session identifiers, information on the status of the User’s linkage to a Partner.</p>
+          <p class="clause"><span class="cn">3.6.</span> The following technologies and device permissions are used in the operation of the Platform:</p>
+          <ul class="bullets">
+            <li>Camera — capture of images (video) for identity verification and document scanning;</li>
+            <li>Biometrics — biometric authentication (face recognition) to enhance the level of security and convenience.</li>
+          </ul>
+          <p class="clause"><span class="cn">3.7.</span> The Operator may obtain information about the User from third parties (the “MyID” system, Partners) within the framework of the performance of agreements with them and on the User’s instruction, to the extent necessary for the identification and verification of the User and the provision of services to the User.</p>
+        </section>
+        <section class="sec" id="en-s4" data-n="4" aria-labelledby="en-s4-h">
+          <h2 id="en-s4-h"><span class="num" aria-hidden="true">4</span><span>Purposes of the Collection and Processing of Personal Data</span></h2>
+          <p class="clause"><span class="cn">4.1.</span> The Operator collects and processes only such personal data as are necessary for the identification and verification of the User and the performance of the User’s instructions, except where the legislation of the Republic of Uzbekistan requires certain data to be stored.</p>
+          <p class="clause"><span class="cn">4.2.</span> The User’s personal data are processed for the following purposes:</p>
+          <ul class="leads">
+            <li><strong>Registration and creation of an account</strong> — confirmation of the telephone number (OTP), hashing of personal data, creation of the account and setting of the User’s password;</li>
+            <li><strong>Identification of the User</strong> — establishing the identity of the User on the basis of the data provided and the information of the “MyID” system;</li>
+            <li><strong>Authentication</strong> — verification that the account belongs to the User upon initial and repeat log-in (OTP and/or password);</li>
+            <li><strong>Verification (confirmation)</strong> — sending a request to the “MyID” system and the User undergoing identification in the “MyID” system in order to confirm that the data are current and to perform biometric identification of the User;</li>
+            <li><strong>Transfer of confirmation and data to Partners</strong> — providing the Partner from whom the User wishes to obtain a service with the identification confirmation result and personal data (including the PINFL, full name, telephone number and passport data) to the extent permitted for the relevant Partner;</li>
+            <li><strong>Exchange of data with other Partners on the User’s instruction</strong> — requesting and obtaining, on the User’s instruction, up-to-date personal data from Partners to whom the User has previously provided such data, transferring them to the Partner with whom the User wishes to undergo identification, as well as updating (bringing up to date) the User’s personal data held by Partners;</li>
+            <li><strong>Generation of documents</strong> — the generation and pre-filling of documents (including contracts) on the basis of the User’s confirmed personal data;</li>
+            <li><strong>Fraud prevention and risk management</strong> — detecting and preventing unlawful use, duplication or fraudulent applications, including by means of comparing the hash values of personal data;</li>
+            <li><strong>Communication with the User</strong> — sending notifications, requests and information relating to the use of the Platform, and processing the User’s enquiries and applications;</li>
+            <li><strong>Ensuring security</strong> — compliance with security protocols, protection against unauthorised access and fraud;</li>
+            <li><strong>Improving the quality of services</strong> — conducting statistical and analytical research on the basis of depersonalised data, enhancing the functionality of the Platform and eliminating technical faults;</li>
+            <li><strong>Compliance with statutory requirements</strong> — compliance with the requirements of the regulatory legal acts of the Republic of Uzbekistan, the maintenance of reporting and interaction with authorised bodies.</li>
+          </ul>
+        </section>
+        <section class="sec" id="en-s5" data-n="5" aria-labelledby="en-s5-h">
+          <h2 id="en-s5-h"><span class="num" aria-hidden="true">5</span><span>Conditions for the Processing of Personal Data and Their Transfer to Third Parties</span></h2>
+          <p class="clause"><span class="cn">5.1.</span> The Operator processes the personal data of Users in accordance with the legislation of the Republic of Uzbekistan, this Policy, the terms of provision of specific services and internal regulations.</p>
+          <p class="clause"><span class="cn">5.2.</span> Procedure for the processing and transfer of personal data upon the initial identification of a new User in the “ANOR-ID” Platform:</p>
+          <ol class="steps">
+            <li><span class="sn">5.2.1</span>Entry of the number and OTP confirmation. The User enters a mobile telephone number and confirms it with a one-time password (OTP) (up to three entry attempts are permitted).</li>
+            <li><span class="sn">5.2.2</span>Search for the User. The Platform searches for the User in the “ANOR-ID” database by telephone number. If the User is not found in the database, the registration procedure commences.</li>
+            <li><span class="sn">5.2.3</span>Registration. The User enters the date of birth and the PINFL and grants consent to all rules for the processing of personal data. The Operator hashes a stable combination of personal data, saves the hash value and creates an account. The User sets a password, which is saved in hashed form.</li>
+            <li><span class="sn">5.2.4</span>Initialisation of the session in “MyID”. The Operator opens an identification session in the state system “MyID”.</li>
+            <li><span class="sn">5.2.5</span>Biometric verification. The User is redirected to the “MyID” system and undergoes identification directly in the “MyID” system by facial image (a facial capture and a matching check).</li>
+            <li><span class="sn">5.2.6</span>Receipt and caching of data. The Operator obtains the User’s personal data from the “MyID” system and saves them in temporary storage (cache).</li>
+            <li><span class="sn">5.2.7</span>Transfer to the Partner. The Partner receives the User’s personal data permitted to it (including the PINFL, full name, telephone number, passport data) to the extent necessary for confirming the User in the Partner’s application (service) and generating documents.</li>
+            <li><span class="sn">5.2.8</span>Clearing of the cache. After the data have been transferred to the Partner, the cache containing the User’s personal data is cleared; the Operator does not store the personal data.</li>
+          </ol>
+          <p class="clause"><span class="cn">5.3.</span> Procedure for the repeat authorisation of a previously registered User:</p>
+          <ol class="steps">
+            <li><span class="sn">5.3.1</span>The User enters a mobile telephone number and confirms it with a one-time password (OTP).</li>
+            <li><span class="sn">5.3.2</span>The User enters the password and undergoes authentication in the system.</li>
+            <li><span class="sn">5.3.3</span>Upon repeat confirmation of identity for a new Partner, simplified identification in the “MyID” system may be carried out (a matching check by facial image) together with a comparison of the hash values of personal data, without a repeat request for the full scope of personal data.</li>
+          </ol>
+          <p class="clause"><span class="cn">5.4.</span> Procedure for the exchange of data with other Partners on the User’s instruction. On the User’s instruction, expressed in the “ANOR-ID” application, the Operator sends requests to Partners to whom the User has previously provided the User’s personal data, obtains up-to-date personal data from them, where necessary carries out a comparison of such data (including by checksums) and transfers the up-to-date personal data to the Partner with whom the User wishes to undergo identification. Pursuant to a separate instruction of the User, the Operator updates (brings up to date) the User’s personal data held by Partners. Such actions are performed exclusively pursuant to the User’s consent and instruction.</p>
+          <p class="clause"><span class="cn">5.5.</span> The transfer of personal data is permitted with the User’s consent for the purposes of the provision of state and other services through automated systems. The Operator has the right to transfer the User’s personal data, to the extent specified in Section 3 of this Policy, to the following categories of recipients:</p>
+          <ul class="bullets">
+            <li>the state system “MyID” and the authorised state body — for the identification and biometric identification of the User;</li>
+            <li>ANOR TECH’s Partners — for the registration, identification and confirmation of the User in their applications, the generation of documents (contracts), as well as for obtaining and updating personal data on the User’s instruction;</li>
+            <li>state bodies — in the cases and in the manner provided for by the legislation of the Republic of Uzbekistan.</li>
+          </ul>
+          <p class="clause"><span class="cn">5.6.</span> Recipients of personal data shall use the information obtained exclusively for the purposes for which it was provided and are obliged to ensure its confidentiality and protection in accordance with the legislation of the Republic of Uzbekistan.</p>
+          <p class="clause"><span class="cn">5.7.</span> The Operator does not carry out cross-border transfer of the User’s personal data outside the territory of the Republic of Uzbekistan. Such transfer may be carried out exclusively where the User’s consent is present and/or where the other conditions provided for by the Law of the Republic of Uzbekistan “On Personal Data” are complied with.</p>
+        </section>
+        <section class="sec" id="en-s6" data-n="6" aria-labelledby="en-s6-h">
+          <h2 id="en-s6-h"><span class="num" aria-hidden="true">6</span><span>Modification, Updating and Deletion of Personal Data and Access Thereto</span></h2>
+          <p class="clause"><span class="cn">6.1.</span> The User is given the opportunity to modify (update, supplement) or delete the data provided by the User within the functional capabilities of the Platform. The updating (bringing up to date) of the User’s personal data held by Partners is carried out by the Operator exclusively on the User’s instruction expressed in the “ANOR-ID” application.</p>
+          <p class="clause"><span class="cn">6.2.</span> The User has the right to withdraw consent to the processing of personal data in the form in which it was given, or in written form, including in the form of an electronic document sent to the Operator using the contact details specified in Section 9 of this Policy. Withdrawal of consent restricts the possibility of further use of the Platform.</p>
+          <p class="clause"><span class="cn">6.3.</span> Right of access. The User has the right to request from the Operator information on:</p>
+          <ul class="bullets">
+            <li>the purposes of the processing of the User’s personal data;</li>
+            <li>the categories of personal data processed;</li>
+            <li>the categories of recipients to whom the User’s personal data have been or will be transferred (the “MyID” system, Partners);</li>
+            <li>the period of storage of the data or the criteria for determining it;</li>
+            <li>the name and location (postal address) of the Operator, as well as the persons having access to the personal data;</li>
+            <li>the source from which the personal data were obtained;</li>
+            <li>the procedure for exercising the rights provided for by Article 30 of the Law of the Republic of Uzbekistan “On Personal Data”;</li>
+            <li>any cross-border transfer of personal data carried out or contemplated (where such transfer exists).</li>
+          </ul>
+          <p class="clause"><span class="cn">6.4.</span> If the functionality of the Platform does not provide such a possibility, the corresponding information (a copy) shall be provided by the Operator in written form or by other means of communication. Where the Operator has reasonable doubts as to the identity of the applicant, the Operator has the right to request additional information to confirm identity.</p>
+          <p class="clause"><span class="cn">6.5.</span> The modification and supplementation of personal data are carried out by the Operator on the basis of the User’s request no later than 3 (three) days from the moment of such request; data which do not correspond to reality shall be modified and supplemented without delay. Notification of a refusal to provide information concerning the processing of personal data shall be sent to the User in written form within 10 (ten) days.</p>
+          <p class="clause"><span class="cn">6.6.</span> Rights of the User. The User has the right to withdraw consent previously given, to raise objections on lawful grounds against the processing of the User’s personal data, and also to require the Operator temporarily to suspend the processing of the User’s personal data if they are incomplete, out of date, inaccurate, unlawfully obtained or not necessary for the purposes of processing. The User also has the right to require the correction of inaccurate information and the destruction of data collected about the User unlawfully or no longer having legal grounds. In order to protect the User’s rights and legitimate interests, the User has the right to apply to the authorised state body.</p>
+          <p class="clause"><span class="cn">6.7.</span> Upon the modification or destruction of personal data, the Operator shall, within the limits established by legislation, notify each recipient of the personal data (the “MyID” system, Partners) of their modification or destruction, except where this is impossible or requires disproportionate effort.</p>
+        </section>
+        <section class="sec" id="en-s7" data-n="7" aria-labelledby="en-s7-h">
+          <h2 id="en-s7-h"><span class="num" aria-hidden="true">7</span><span>Personal Data Protection Measures</span></h2>
+          <p class="clause"><span class="cn">7.1.</span> The Operator processes and protects the personal data of Users in accordance with the Law of the Republic of Uzbekistan “On Personal Data” and other regulatory legal acts.</p>
+          <p class="clause"><span class="cn">7.2.</span> The confidentiality of personal data is ensured by the Operator in full. In order to protect the data against unauthorised or accidental access, deletion, modification, blocking, copying and dissemination, the necessary organisational and technical measures are applied, including the encryption of data in storage and in transmission, the storage of the password and of the hash values of personal data exclusively in hashed form, as well as the timely clearing of the cache after the transfer of data to the Partner and the non-storage of personal data after the purposes of their processing have been achieved.</p>
+          <p class="clause"><span class="cn">7.3.</span> Biometric data used upon confirmation of identity through “MyID” are processed and stored on the servers of the authorised state body within the territory of the Republic of Uzbekistan in accordance with the legislation of the Republic of Uzbekistan; the Operator does not store such data.</p>
+          <p class="clause"><span class="cn">7.4.</span> Access to personal data is granted only to authorised employees of the Operator and to recipients for whom the processing of the data is necessary for the purposes provided for by this Policy, subject to their compliance with the confidentiality regime.</p>
+          <p class="clause"><span class="cn">7.5.</span> The Operator designates a structural subdivision or an official responsible for organising the processing and protection of personal data, in accordance with the Law of the Republic of Uzbekistan “On Personal Data”.</p>
+          <p class="clause"><span class="cn">7.6.</span> Personal data bases subject to mandatory storage within the territory of the Republic of Uzbekistan are registered by the Operator in the State Register of Personal Data Bases in the manner established by the Law of the Republic of Uzbekistan “On Personal Data”.</p>
+          <p class="clause"><span class="cn">7.7.</span> Personal data are subject to destruction upon achievement of the purpose of their processing, upon the User’s withdrawal of consent, upon expiry of the processing period determined by the consent, as well as upon a court judgment entering into legal force.</p>
+        </section>
+        <section class="sec" id="en-s8" data-n="8" aria-labelledby="en-s8-h">
+          <h2 id="en-s8-h"><span class="num" aria-hidden="true">8</span><span>Amendments to the Policy and Applicable Law</span></h2>
+          <p class="clause"><span class="cn">8.1.</span> The Operator has the right to amend this Policy unilaterally. Users shall be notified of material amendments through the Platform or other communication channels within 3 (three) business days from the moment the amendments are made.</p>
+          <p class="clause"><span class="cn">8.2.</span> In the event of disagreement with the updated Policy, the User undertakes to cease use of the Platform immediately and to send a withdrawal of consent to the processing of personal data.</p>
+          <p class="clause"><span class="cn">8.3.</span> This Policy and all relations between the User and the Operator are governed by the legislation of the Republic of Uzbekistan.</p>
+          <p class="clause"><span class="cn">8.4.</span> This Policy is published in the Russian, English and Uzbek languages. In the event of any discrepancies or contradictions between the language versions, the text of the Policy set out in the Russian language shall prevail.</p>
+        </section>
+        <section class="sec" id="en-s9" data-n="9" aria-labelledby="en-s9-h">
+          <h2 id="en-s9-h"><span class="num" aria-hidden="true">9</span><span>Interaction with Users and Contact Details</span></h2>
+          <p class="clause"><span class="cn">9.1.</span> On matters relating to the processing of personal data and to this Policy, the User may contact the Operator using the following details:</p>
+          <dl class="contacts">
+            <dt>Operator</dt><dd>ANOR TECH LLC</dd>
+            <dt>Address</dt><dd>100047, Republic of Uzbekistan, Tashkent, Yashnabad district, 85 Shakhrisabz Street</dd>
+            <dt>E-mail address</dt><dd><a href="mailto:info@anortech.uz">info@anortech.uz</a></dd>
+            <dt>Telephone</dt><dd><a href="tel:+998910133580">+998 91 013 35 80</a></dd>
+          </dl>
+        </section>
+      </article>
+      <article class="doc" data-l="ru" lang="ru">
+        <div class="preamble">
+          <p>Настоящая Политика конфиденциальности (далее — «Политика») является официальным документом Общества с ограниченной ответственностью «ANOR TECH» (г. Ташкент, Республика Узбекистан) (далее — «Оператор», «ANOR TECH») и определяет порядок сбора, обработки, хранения, использования, передачи, обновления, обезличивания, блокирования и уничтожения персональных данных физических лиц, использующих Платформу «ANOR-ID». Действие настоящей Политики распространяется на всю информацию, которую Оператор и (или) его партнёры получают о физическом лице (далее — «Пользователь») в ходе использования Платформы «ANOR-ID», а также в ходе исполнения Оператором любых иных соглашений и договоров, направленных на оказание услуг Пользователю.</p>
+          <p>Платформа «ANOR-ID» предназначена для идентификации, аутентификации и верификации Пользователей и организации по поручению Пользователя обмена его персональными данными между Оператором, государственной системой «MyID» и Партнёрами Оператора. Обработка персональных данных осуществляется в следующем порядке: Пользователь указывает номер мобильного телефона в Платформе Оператора и подтверждает его одноразовым паролем (OTP), а также предоставляет согласие на обработку и передачу персональных данных в приложении «ANOR-ID» и (или) в системе ONEID; после этого Оператор направляет запрос в государственную систему «MyID» для подтверждения актуальности персональных данных и прохождения биометрической идентификации Пользователя. Пользователь проходит идентификацию непосредственно в системе «MyID». После получения подтверждения Оператор направляет результат идентификации и персональные данные Пользователя Партнёру, у которого Пользователь желает получить услугу, в объёме, необходимом для упрощения регистрации, идентификации и подтверждения личности Пользователя в приложении (сервисе) Партнёра.</p>
+          <p>По отдельному поручению Пользователя, выражаемому им через приложение «ANOR-ID», Оператор также осуществляет запрос и получение актуальных персональных данных Пользователя у иных Партнёров, которым Пользователь ранее предоставил свои персональные данные, с целью их последующей передачи Партнёру, у которого Пользователь желает пройти идентификацию, а равно обновления персональных данных Пользователя у Партнёров. Такие действия совершаются исключительно на основании согласия и поручения Пользователя, оформляемых в приложении «ANOR-ID».</p>
+          <p>Оператор не хранит персональные данные Пользователя после достижения целей их обработки, в том числе после передачи данных Партнёру, за исключением случаев, когда их дальнейшее хранение прямо предусмотрено законодательством Республики Узбекистан.</p>
+          <p>Пользователь даёт согласие на обработку своих персональных данных, а также на их передачу и получение от системы «MyID» и Партнёров Оператора на условиях, изложенных в настоящей Политике.</p>
+          <p>Перед началом использования Платформы «ANOR-ID» Пользователю необходимо предоставить согласие на обработку персональных данных в приложении «ANOR-ID» и (или) в системе ONEID и внимательно ознакомиться с условиями настоящей Политики. Начиная использование Платформы, подтверждая номер телефона одноразовым паролем (OTP) и проставляя соответствующую отметку (согласие) в форме, Пользователь выражает своё полное и безоговорочное согласие с условиями настоящей Политики и согласие на обработку своих персональных данных на изложенных в ней условиях.</p>
+        </div>
+        <section class="sec" id="ru-s1" data-n="1" aria-labelledby="ru-s1-h">
+          <h2 id="ru-s1-h"><span class="num" aria-hidden="true">1</span><span>Термины и определения</span></h2>
+          <dl class="defs">
+            <div class="def"><dt>Платформа «ANOR-ID» (далее — «Платформа», «Сервис»)</dt><dd>программно-аппаратный комплекс ANOR TECH, обеспечивающий идентификацию, аутентификацию и верификацию личности Пользователя, сбор и обработку его персональных данных, направление запроса в государственную систему «MyID», получение подтверждения идентификации, а также направление запросов и обмен персональными данными Пользователя между Оператором, системой «MyID» и Партнёрами в целях идентификации, верификации и получения Пользователем доступа к сервисам (услугам) Партнёров ANOR TECH.</dd></div>
+            <div class="def"><dt>Оператор</dt><dd>Общество с ограниченной ответственностью «ANOR TECH» — юридическое лицо, выступающее собственником и оператором базы персональных данных (статья 4 Закона Республики Узбекистан «О персональных данных»), организующее и (или) осуществляющее обработку персональных данных, а также определяющее цели обработки персональных данных, состав персональных данных, подлежащих обработке, и действия, совершаемые с персональными данными.</dd></div>
+            <div class="def"><dt>Пользователь</dt><dd>физическое лицо, использующее Платформу «ANOR-ID» в целях идентификации, верификации и получения доступа к сервисам (услугам) Партнёров ANOR TECH.</dd></div>
+            <div class="def"><dt>Учётная запись (профиль)</dt><dd>совокупность данных Пользователя в Платформе, создаваемая при регистрации и обеспечивающая идентификацию Пользователя и доступ к функционалу Платформы; доступ к учётной записи защищается паролем Пользователя.</dd></div>
+            <div class="def"><dt>Идентификация</dt><dd>совокупность мероприятий по установлению личности Пользователя на основании документов, удостоверяющих личность, и (или) сведений, содержащихся в государственных информационных системах, в том числе в системе «MyID».</dd></div>
+            <div class="def"><dt>Аутентификация</dt><dd>проверка принадлежности Пользователю предъявленного им идентификатора (подтверждение подлинности), в том числе посредством одноразового пароля (OTP) и (или) пароля учётной записи.</dd></div>
+            <div class="def"><dt>Верификация (подтверждение)</dt><dd>проверка достоверности и актуальности персональных данных и подтверждение их принадлежности Пользователю, осуществляемые посредством направления Оператором запроса в систему «MyID» и прохождения Пользователем идентификации в системе «MyID».</dd></div>
+            <div class="def"><dt>Одноразовый пароль (OTP)</dt><dd>уникальный цифровой код, направляемый Пользователю на указанный им номер мобильного телефона, служащий для подтверждения принадлежности номера Пользователю; допускается ограниченное число попыток ввода OTP (до трёх попыток).</dd></div>
+            <div class="def"><dt>Пароль</dt><dd>секретная последовательность символов, задаваемая Пользователем и используемая для аутентификации и защиты доступа к учётной записи; пароль хранится Оператором исключительно в необратимо преобразованном (хэшированном) виде.</dd></div>
+            <div class="def"><dt>Хэширование</dt><dd>процесс необратимого криптографического преобразования персональных данных Пользователя, в том числе устойчивого сочетания нескольких персональных данных, в уникальное значение фиксированной длины (результат хэширования), не позволяющий восстановить исходные данные. Оператор применяет хэширование для хранения пароля Пользователя, а также для формирования результатов хэширования устойчивых сочетаний персональных данных, используемых исключительно для поиска, однозначной идентификации Пользователя в базе данных Платформы и сверки актуальности и целостности персональных данных без раскрытия самих данных, в том числе при повторной идентификации Пользователя и при обмене данными с Партнёрами; состав используемых сочетаний персональных данных не раскрывается в целях защиты Пользователя от компрометации данных. Результаты хэширования не позволяют восстановить исходные персональные данные, не хранятся Оператором в открытом виде и недоступны Оператору для просмотра.</dd></div>
+            <div class="def"><dt>Кэш (кэширование данных сессии)</dt><dd>временное хранение персональных данных Пользователя в оперативной (временной) памяти Платформы на срок, необходимый исключительно для их передачи Партнёру; после передачи данных Партнёру кэш подлежит очистке.</dd></div>
+            <div class="def"><dt>«MyID»</dt><dd>государственная система удалённой биометрической идентификации физических лиц Республики Узбекистан, в которую Оператор направляет запрос и в которой Пользователь проходит идентификацию для подтверждения актуальности персональных данных и биометрической идентификации Пользователя.</dd></div>
+            <div class="def"><dt>ONEID</dt><dd>единая система идентификации, посредством которой Пользователь может предоставить согласие на обработку и передачу своих персональных данных Оператору, применяемая наряду с предоставлением согласия непосредственно в приложении «ANOR-ID».</dd></div>
+            <div class="def"><dt>Уполномоченный государственный орган</dt><dd>Государственный центр персонализации при Кабинете Министров Республики Узбекистан — уполномоченный государственный орган в области персональных данных, осуществляющий государственный контроль за соблюдением законодательства о персональных данных и ведение Государственного реестра баз персональных данных (статья 8 Закона Республики Узбекистан «О персональных данных»).</dd></div>
+            <div class="def"><dt>Партнёр</dt><dd>юридическое лицо или индивидуальный предприниматель, состоящие с ANOR TECH в договорных отношениях, у которых Пользователь желает получить услугу и которым Оператор передаёт подтверждение идентификации и персональные данные Пользователя в целях упрощения его регистрации, идентификации и подтверждения в приложениях (сервисах) Партнёра и формирования документов (договоров), а равно Партнёр, у которого Пользователь ранее предоставил свои персональные данные и у которого Оператор по поручению Пользователя запрашивает актуальные персональные данные или осуществляет их обновление.</dd></div>
+            <div class="def"><dt>ПИНФЛ</dt><dd>персональный идентификационный номер физического лица — единый уникальный идентификатор, состоящий из 14 цифр, используемый для идентификации личности при оказании государственных, банковских и иных услуг.</dd></div>
+            <div class="def"><dt>Персональные данные</dt><dd>зафиксированная на электронном, бумажном и (или) ином материальном носителе информация, относящаяся к определённому физическому лицу или дающая возможность его идентификации, предоставленная Пользователем либо полученная Оператором в установленном порядке.</dd></div>
+            <div class="def"><dt>Биометрические данные</dt><dd>сведения, характеризующие физиологические и биологические особенности Пользователя (в том числе изображение лица), на основании которых осуществляется его биометрическая идентификация в системе «MyID».</dd></div>
+            <div class="def"><dt>Согласие субъекта персональных данных</dt><dd>добровольное, конкретное, информированное и сознательное волеизъявление Пользователя, которым он разрешает обработку своих персональных данных, их передачу Партнёрам Оператора и получение от Партнёров, а также поручает Оператору совершение соответствующих действий; согласие выражается в электронной форме путём подтверждения номера телефона одноразовым паролем (OTP) и проставления отметки о согласии в приложении «ANOR-ID» и (или) в системе ONEID, в том числе в отношении обработки биометрических данных в системе «MyID» (статьи 21 и 26 Закона Республики Узбекистан «О персональных данных»).</dd></div>
+            <div class="def"><dt>Обработка персональных данных</dt><dd>осуществляемые Оператором на основании предварительно полученного от Пользователя согласия и (или) поручения одно или совокупность действий, включающие сбор персональных данных Пользователя, их временное хранение (кэширование), направление запроса в систему «MyID», подтверждение (верификацию) данных, в том числе биометрических, в системе «MyID», запрос и получение актуальных персональных данных у Партнёров, обновление персональных данных у Партнёров, а также передачу результата подтверждения и персональных данных Партнёру Оператора. Оператор не хранит персональные данные Пользователя после достижения целей их обработки, в том числе после передачи данных Партнёру; полученные из системы «MyID» и от Партнёров персональные данные размещаются во временном хранилище (кэше) и удаляются после их передачи Партнёру. Для функционирования учётной записи Оператор сохраняет только номер мобильного телефона Пользователя, а также в необратимо хэшированном виде пароль и результаты хэширования устойчивых сочетаний персональных данных. Дальнейшее хранение отдельных данных возможно исключительно в случаях, прямо предусмотренных законодательством Республики Узбекистан.</dd></div>
+            <div class="def"><dt>Получатель персональных данных</dt><dd>юридическое лицо (включая систему «MyID», Партнёров, государственные органы), которому в соответствии с настоящей Политикой и законодательством передаются персональные данные Пользователя и которое обязано обеспечивать их конфиденциальность и защиту.</dd></div>
+            <div class="def"><dt>Третье лицо</dt><dd>государственные органы, система «MyID», Партнёры, поставщики услуг и любое иное лицо, не являющееся Оператором или Пользователем, но причастное к идентификации, верификации, обработке персональных данных или оказанию услуг Пользователю.</dd></div>
+            <div class="def"><dt>Электронное уведомление</dt><dd>краткое уведомление стандартной формы, направляемое Платформой на мобильное устройство (SMS, PUSH-сообщение) и (или) на адрес электронной почты Пользователя через сеть Интернет и (или) мобильную связь.</dd></div>
+          </dl>
+        </section>
+        <section class="sec" id="ru-s2" data-n="2" aria-labelledby="ru-s2-h">
+          <h2 id="ru-s2-h"><span class="num" aria-hidden="true">2</span><span>Общие положения</span></h2>
+          <p class="clause"><span class="cn">2.1.</span> Настоящая Политика устанавливает порядок обработки и защиты персональных данных Пользователей, проходящих идентификацию и верификацию с помощью Платформы «ANOR-ID», и разработана в соответствии с Законом Республики Узбекистан и иными нормативно-правовыми актами Республики Узбекистан.</p>
+          <p class="clause"><span class="cn">2.2.</span> Обработка персональных данных Пользователя осуществляется Оператором на основании согласия и (или) поручения Пользователя, в целях исполнения договора (Пользовательского соглашения), стороной которого является Пользователь, либо принятия мер по запросу Пользователя до заключения такого договора, а также в иных случаях, предусмотренных статьёй 18 Закона Республики Узбекистан «О персональных данных».</p>
+          <p class="clause"><span class="cn">2.3.</span> Пользователь, подтверждая номер мобильного телефона одноразовым паролем (OTP) и самостоятельно проставляя отметку в соответствующей форме Платформы, а также предоставляя согласие в системе ONEID, выражает своё полное согласие с условиями настоящей Политики и согласие на обработку, передачу и получение своих персональных данных Оператором, системой «MyID» и Партнёрами ANOR TECH в целях, предусмотренных настоящей Политикой.</p>
+          <p class="clause"><span class="cn">2.4.</span> Пользователь выражает согласие на передачу персональных данных, включая данные, переданные самим Пользователем в ANOR TECH, а также на получение персональных данных от системы «MyID» и Партнёров в рамках Пользовательского соглашения и настоящей Политики, и на дальнейшую передачу таких данных Партнёрам в целях идентификации и верификации Пользователя в приложениях Партнёров и формирования документов.</p>
+          <p class="clause"><span class="cn">2.5.</span> Пользователь поручает Оператору по своему запросу, оформляемому в приложении «ANOR-ID», направлять запросы иным Партнёрам, которым Пользователь ранее предоставил свои персональные данные, получать от них актуальные персональные данные и передавать их Партнёру, у которого Пользователь желает пройти идентификацию, а также обновлять (актуализировать) персональные данные Пользователя у Партнёров. Указанные действия совершаются исключительно по согласию и поручению Пользователя, выраженным через приложение «ANOR-ID».</p>
+          <p class="clause"><span class="cn">2.6.</span> Оператор не хранит персональные данные Пользователя после достижения целей их обработки. Срок хранения персональных данных ограничивается достижением целей их сбора и обработки (в том числе передачей данных Партнёру), но не дольше момента направления Пользователем отзыва согласия на обработку персональных данных. По достижении целей обработки, а равно по получении отзыва согласия персональные данные подлежат уничтожению, за исключением случаев, когда их дальнейшее хранение прямо предусмотрено законодательством Республики Узбекистан.</p>
+          <p class="clause"><span class="cn">2.7.</span> Персональные данные, получаемые Оператором из системы «MyID» и от Партнёров для целей их передачи Партнёру, размещаются во временном хранилище (кэше) на срок, необходимый исключительно для передачи данных Партнёру. После передачи данных Партнёру кэш с персональными данными подлежит очистке.</p>
+          <p class="clause"><span class="cn">2.8.</span> Оператор осуществляет автоматизированную обработку персональных данных Пользователя с помощью Платформы. Решения, связанные с идентификацией и верификацией, могут приниматься автоматически на основе алгоритмов и анализа данных. Такой подход применяется, в частности, для:</p>
+          <ul class="bullets">
+            <li>выявления и предотвращения мошеннических действий и защиты Пользователя от финансовых потерь;</li>
+            <li>автоматического направления запроса в систему «MyID» и обработки полученного результата подтверждения личности;</li>
+            <li>поиска Пользователя в базе данных Платформы и сверки актуальности данных по результатам хэширования персональных данных.</li>
+          </ul>
+          <p class="clause"><span class="cn">2.9.</span> Автоматизированная обработка персональных данных, включая принятие решений на основании исключительно автоматизированной обработки, осуществляется на основании согласия Пользователя, выраженного в электронной форме, и (или) в целях исполнения Пользовательского соглашения. Оператор разъясняет Пользователю порядок принятия таких решений и их возможные юридические последствия.</p>
+          <p class="clause"><span class="cn">2.10.</span> Пользователь вправе заявить возражение против решения, принятого на основании исключительно автоматизированной обработки его персональных данных, затрагивающего его права и законные интересы. Оператор рассматривает такое возражение и уведомляет Пользователя о результатах его рассмотрения в письменной форме в течение 10 (десяти) дней.</p>
+          <p class="clause"><span class="cn">2.11.</span> В случае отзыва согласия на обработку персональных данных, в том числе автоматизированными средствами, оказание услуг Платформы становится невозможным, и Пользователь обязан прекратить любое использование Платформы.</p>
+        </section>
+        <section class="sec" id="ru-s3" data-n="3" aria-labelledby="ru-s3-h">
+          <h2 id="ru-s3-h"><span class="num" aria-hidden="true">3</span><span>Сведения о Пользователях, собираемые и обрабатываемые Платформой</span></h2>
+          <p class="clause"><span class="cn">3.1.</span> Под персональной информацией Пользователя в рамках настоящей Политики понимаются следующие категории данных.</p>
+          <p class="clause"><span class="cn">3.2.</span> Персональные данные, предоставляемые Пользователем самостоятельно при регистрации, идентификации и использовании Платформы:</p>
+          <ul class="bullets">
+            <li>номер мобильного телефона (предоставляется Пользователем для начала идентификации);</li>
+            <li>одноразовый пароль (OTP), подтверждающий принадлежность номера Пользователю;</li>
+            <li>дата рождения;</li>
+            <li>персональный идентификационный номер физического лица (ПИНФЛ);</li>
+            <li>пароль учётной записи (хранится исключительно в хэшированном виде).</li>
+          </ul>
+          <p class="clause"><span class="cn">3.3.</span> Персональные данные, получаемые Оператором из системы «MyID» по результатам идентификации и верификации, а также от Партнёров по поручению Пользователя:</p>
+          <ul class="bullets">
+            <li>фамилия, имя, отчество (ФИО);</li>
+            <li>дата и место рождения;</li>
+            <li>тип, серия и номер документа, удостоверяющего личность (паспортные данные);</li>
+            <li>персональный идентификационный номер физического лица (ПИНФЛ);</li>
+            <li>номер мобильного телефона;</li>
+            <li>адрес (область, город, район, улица, почтовый индекс, махалля (МСГ)).</li>
+          </ul>
+          <p class="clause"><span class="cn">3.4.</span> Биометрические данные, обрабатываемые при подтверждении личности через систему «MyID»:</p>
+          <ul class="bullets">
+            <li>изображение лица (фотография), получаемое камерой устройства для распознавания лица;</li>
+            <li>результат биометрического сопоставления, возвращаемый системой «MyID».</li>
+          </ul>
+          <p>Биометрические данные обрабатываются исключительно в целях идентификации и верификации, хранятся и обрабатываются в системе «MyID» уполномоченного государственного органа на территории Республики Узбекистан в соответствии с законодательством Республики Узбекистан. Оператор биометрические данные Пользователя не хранит.</p>
+          <p class="clause"><span class="cn">3.5.</span> Служебные (технические) данные, формируемые Платформой: результаты хэширования персональных данных, идентификаторы сессий идентификации, сведения о статусе привязки Пользователя к Партнёру.</p>
+          <p class="clause"><span class="cn">3.6.</span> При работе Платформы используются следующие технологии и разрешения устройства:</p>
+          <ul class="bullets">
+            <li>Камера — захват изображений (видео) для верификации личности и сканирования документов;</li>
+            <li>Биометрия — биометрическая аутентификация (распознавание лица) для повышения уровня безопасности и удобства.</li>
+          </ul>
+          <p class="clause"><span class="cn">3.7.</span> Оператор может получать информацию о Пользователе от третьих лиц (системы «MyID», Партнёров) в рамках исполнения соглашений с ними и по поручению Пользователя, в объёме, необходимом для идентификации, верификации и оказания услуг Пользователю.</p>
+        </section>
+        <section class="sec" id="ru-s4" data-n="4" aria-labelledby="ru-s4-h">
+          <h2 id="ru-s4-h"><span class="num" aria-hidden="true">4</span><span>Цели сбора и обработки персональных данных</span></h2>
+          <p class="clause"><span class="cn">4.1.</span> Оператор собирает и обрабатывает только те персональные данные, которые необходимы для идентификации и верификации Пользователя и исполнения его поручений, за исключением случаев, когда законодательство Республики Узбекистан обязывает хранить определённые данные.</p>
+          <p class="clause"><span class="cn">4.2.</span> Персональные данные Пользователя обрабатываются в следующих целях:</p>
+          <ul class="leads">
+            <li><strong>Регистрация и создание учётной записи</strong> — подтверждение номера телефона (OTP), хэширование персональных данных, создание учётной записи и установление пароля Пользователя;</li>
+            <li><strong>Идентификация Пользователя</strong> — установление личности Пользователя на основании предоставленных данных и сведений системы «MyID»;</li>
+            <li><strong>Аутентификация</strong> — проверка принадлежности учётной записи Пользователю при первичном и повторном входе (OTP и (или) пароль);</li>
+            <li><strong>Верификация (подтверждение)</strong> — направление запроса в систему «MyID» и прохождение Пользователем идентификации в системе «MyID» для подтверждения актуальности данных и биометрической идентификации Пользователя;</li>
+            <li><strong>Передача подтверждения и данных Партнёрам</strong> — предоставление Партнёру, у которого Пользователь желает получить услугу, результата подтверждения идентификации и персональных данных (в том числе ПИНФЛ, ФИО, номера телефона и паспортных данных) в объёме, разрешённом для соответствующего Партнёра;</li>
+            <li><strong>Обмен данными с иными Партнёрами по поручению Пользователя</strong> — запрос и получение по поручению Пользователя актуальных персональных данных у Партнёров, которым Пользователь ранее предоставил такие данные, их передача Партнёру, у которого Пользователь желает пройти идентификацию, а также обновление (актуализация) персональных данных Пользователя у Партнёров;</li>
+            <li><strong>Формирование документов</strong> — формирование и предзаполнение документов (в том числе договоров) на основании подтверждённых персональных данных Пользователя;</li>
+            <li><strong>Предотвращение мошенничества и управление рисками</strong> — выявление и предотвращение неправомерного использования, дублирования или мошеннических заявок, в том числе посредством сверки результатов хэширования персональных данных;</li>
+            <li><strong>Связь с Пользователем</strong> — направление уведомлений, запросов и информации, связанных с использованием Платформы, обработка обращений и заявок Пользователя;</li>
+            <li><strong>Обеспечение безопасности</strong> — соблюдение протоколов безопасности, защита от несанкционированного доступа и мошенничества;</li>
+            <li><strong>Улучшение качества услуг</strong> — проведение статистических и аналитических исследований на основе обезличенных данных, повышение функциональности Платформы и устранение технических неполадок;</li>
+            <li><strong>Исполнение требований законодательства</strong> — соблюдение требований нормативно-правовых актов Республики Узбекистан, ведение отчётности и взаимодействие с уполномоченными органами.</li>
+          </ul>
+        </section>
+        <section class="sec" id="ru-s5" data-n="5" aria-labelledby="ru-s5-h">
+          <h2 id="ru-s5-h"><span class="num" aria-hidden="true">5</span><span>Условия обработки персональных данных и их передачи третьим лицам</span></h2>
+          <p class="clause"><span class="cn">5.1.</span> Оператор обрабатывает персональные данные Пользователей в соответствии с законодательством Республики Узбекистан, настоящей Политикой, условиями предоставления конкретных сервисов и внутренними регламентами.</p>
+          <p class="clause"><span class="cn">5.2.</span> Порядок обработки и передачи персональных данных при первичной идентификации нового Пользователя в Платформе «ANOR-ID»:</p>
+          <ol class="steps">
+            <li><span class="sn">5.2.1</span>Ввод номера и подтверждение OTP. Пользователь указывает номер мобильного телефона и подтверждает его одноразовым паролем (OTP) (допускается до трёх попыток ввода).</li>
+            <li><span class="sn">5.2.2</span>Поиск Пользователя. Платформа осуществляет поиск Пользователя в базе данных «ANOR-ID» по номеру телефона. Если Пользователь в базе данных не найден, начинается процедура регистрации.</li>
+            <li><span class="sn">5.2.3</span>Регистрация. Пользователь указывает дату рождения и ПИНФЛ и предоставляет согласие со всеми правилами обработки персональных данных. Оператор осуществляет хэширование устойчивого сочетания персональных данных, сохраняет результат хэширования и создаёт учётную запись. Пользователь задаёт пароль, который сохраняется в хэшированном виде.</li>
+            <li><span class="sn">5.2.4</span>Инициализация сессии в «MyID». Оператор открывает сессию идентификации в государственной системе «MyID».</li>
+            <li><span class="sn">5.2.5</span>Биометрическая верификация. Пользователь перенаправляется в систему «MyID» и проходит идентификацию непосредственно в системе «MyID» по изображению лица (снимок лица и проверка соответствия).</li>
+            <li><span class="sn">5.2.6</span>Получение и кэширование данных. Оператор получает персональные данные Пользователя из системы «MyID» и сохраняет их во временном хранилище (кэше).</li>
+            <li><span class="sn">5.2.7</span>Передача Партнёру. Партнёр получает разрешённые ему персональные данные Пользователя (в том числе ПИНФЛ, ФИО, номер телефона, паспортные данные) в объёме, необходимом для подтверждения Пользователя в приложении (сервисе) Партнёра и формирования документов.</li>
+            <li><span class="sn">5.2.8</span>Очистка кэша. После передачи данных Партнёру кэш с персональными данными Пользователя очищается; Оператор персональные данные не хранит.</li>
+          </ol>
+          <p class="clause"><span class="cn">5.3.</span> Порядок повторной авторизации ранее зарегистрированного Пользователя:</p>
+          <ol class="steps">
+            <li><span class="sn">5.3.1</span>Пользователь указывает номер мобильного телефона и подтверждает его одноразовым паролем (OTP).</li>
+            <li><span class="sn">5.3.2</span>Пользователь вводит пароль и проходит аутентификацию в системе.</li>
+            <li><span class="sn">5.3.3</span>При повторном подтверждении личности для нового Партнёра может проводиться упрощённая идентификация в системе «MyID» (проверка соответствия по изображению лица) и сверка результатов хэширования персональных данных без повторного запроса полного объёма персональных данных.</li>
+          </ol>
+          <p class="clause"><span class="cn">5.4.</span> Порядок обмена данными с иными Партнёрами по поручению Пользователя. По поручению Пользователя, выражаемому в приложении «ANOR-ID», Оператор направляет запросы Партнёрам, которым Пользователь ранее предоставил свои персональные данные, получает от них актуальные персональные данные, при необходимости проводит их сверку (в том числе по контрольным суммам) и передаёт актуальные персональные данные Партнёру, у которого Пользователь желает пройти идентификацию. По отдельному поручению Пользователя Оператор осуществляет обновление (актуализацию) персональных данных Пользователя у Партнёров. Такие действия совершаются исключительно по согласию и поручению Пользователя.</p>
+          <p class="clause"><span class="cn">5.5.</span> Передача персональных данных допускается с согласия Пользователя в целях оказания государственных и иных услуг через автоматизированные системы. Оператор вправе передавать персональные данные Пользователя в объёме, указанном в разделе 3 настоящей Политики, следующим категориям получателей:</p>
+          <ul class="bullets">
+            <li>государственной системе «MyID» и уполномоченному государственному органу — для идентификации и биометрической идентификации Пользователя;</li>
+            <li>Партнёрам ANOR TECH — для регистрации, идентификации и подтверждения Пользователя в их приложениях, формирования документов (договоров), а также для получения и обновления персональных данных по поручению Пользователя;</li>
+            <li>государственным органам — в случаях и в порядке, предусмотренных законодательством Республики Узбекистан.</li>
+          </ul>
+          <p class="clause"><span class="cn">5.6.</span> Получатели персональных данных используют полученную информацию исключительно в целях, для которых она была предоставлена, и обязаны обеспечивать её конфиденциальность и защиту в соответствии с законодательством Республики Узбекистан.</p>
+          <p class="clause"><span class="cn">5.7.</span> Оператор не осуществляет трансграничную передачу персональных данных Пользователя за пределы территории Республики Узбекистан. Такая передача может осуществляться исключительно при наличии согласия Пользователя и (или) при соблюдении иных условий, предусмотренных Законом Республики Узбекистан «О персональных данных».</p>
+        </section>
+        <section class="sec" id="ru-s6" data-n="6" aria-labelledby="ru-s6-h">
+          <h2 id="ru-s6-h"><span class="num" aria-hidden="true">6</span><span>Изменение, обновление, удаление персональных данных и доступ к ним</span></h2>
+          <p class="clause"><span class="cn">6.1.</span> Пользователю предоставляется возможность изменять (обновлять, дополнять) или удалять предоставленные им данные в пределах функциональных возможностей Платформы. Обновление (актуализация) персональных данных Пользователя у Партнёров осуществляется Оператором исключительно по поручению Пользователя, выражаемому в приложении «ANOR-ID».</p>
+          <p class="clause"><span class="cn">6.2.</span> Пользователь имеет право отозвать согласие на обработку персональных данных в той форме, в какой оно было дано, либо в письменной форме, в том числе в виде электронного документа, направленного Оператору по контактным данным, указанным в разделе 9 настоящей Политики. Отзыв согласия ограничивает возможность дальнейшего использования Платформы.</p>
+          <p class="clause"><span class="cn">6.3.</span> Право на доступ. Пользователь имеет право запросить у Оператора сведения о:</p>
+          <ul class="bullets">
+            <li>целях обработки его персональных данных;</li>
+            <li>категориях обрабатываемых персональных данных;</li>
+            <li>категориях получателей, которым его персональные данные были или будут переданы (система «MyID», Партнёры);</li>
+            <li>сроке хранения данных или критериях его определения;</li>
+            <li>наименовании и месте нахождения (почтовом адресе) Оператора, а также лицах, имеющих доступ к персональным данным;</li>
+            <li>источнике получения персональных данных;</li>
+            <li>порядке осуществления прав, предусмотренных статьёй 30 Закона Республики Узбекистан «О персональных данных»;</li>
+            <li>осуществлённой или предполагаемой трансграничной передаче персональных данных (при её наличии).</li>
+          </ul>
+          <p class="clause"><span class="cn">6.4.</span> Если функционал Платформы не предоставляет такой возможности, соответствующая информация (копия) предоставляется Оператором в письменной форме или иными средствами связи. При наличии у Оператора обоснованных сомнений в личности заявителя Оператор вправе запросить дополнительные сведения для подтверждения личности.</p>
+          <p class="clause"><span class="cn">6.5.</span> Изменение и дополнение персональных данных осуществляются Оператором на основании обращения Пользователя не позднее 3 (трёх) дней с момента такого обращения; данные, не соответствующие действительности, изменяются и дополняются безотлагательно. Уведомление об отказе в предоставлении информации, касающейся обработки персональных данных, направляется Пользователю в письменной форме в течение 10 (десяти) дней.</p>
+          <p class="clause"><span class="cn">6.6.</span> Права Пользователя. Пользователь вправе отозвать ранее данное согласие, заявить возражения на законных основаниях против обработки его персональных данных, а также требовать от Оператора временного приостановления обработки своих персональных данных, если они являются неполными, устаревшими, неточными, незаконно полученными или не являются необходимыми для целей обработки. Пользователь также вправе требовать исправления недостоверных сведений, уничтожения данных, собранных о нём незаконным путём или более не имеющих правовых оснований. За защитой своих прав и законных интересов Пользователь вправе обратиться в уполномоченный государственный орган.</p>
+          <p class="clause"><span class="cn">6.7.</span> При изменении или уничтожении персональных данных Оператор в пределах, установленных законодательством, уведомляет каждого получателя персональных данных (систему «MyID», Партнёров) об их изменении или уничтожении, за исключением случаев, когда это невозможно или требует несоразмерных усилий.</p>
+        </section>
+        <section class="sec" id="ru-s7" data-n="7" aria-labelledby="ru-s7-h">
+          <h2 id="ru-s7-h"><span class="num" aria-hidden="true">7</span><span>Меры по защите персональных данных</span></h2>
+          <p class="clause"><span class="cn">7.1.</span> Оператор обрабатывает и защищает персональные данные Пользователей в соответствии с Законом Республики Узбекистан «О персональных данных» и иными нормативно-правовыми актами.</p>
+          <p class="clause"><span class="cn">7.2.</span> Конфиденциальность персональных данных обеспечивается Оператором в полном объёме. Для защиты данных от несанкционированного или случайного доступа, удаления, изменения, блокирования, копирования и распространения применяются необходимые организационные и технические меры, включая шифрование данных при хранении и передаче, хранение пароля и результатов хэширования персональных данных исключительно в хэшированном виде, а также своевременную очистку кэша после передачи данных Партнёру и отказ от хранения персональных данных после достижения целей их обработки.</p>
+          <p class="clause"><span class="cn">7.3.</span> Биометрические данные, используемые при подтверждении личности через «MyID», обрабатываются и хранятся на серверах уполномоченного государственного органа на территории Республики Узбекистан в соответствии с законодательством Республики Узбекистан; Оператор такие данные не хранит.</p>
+          <p class="clause"><span class="cn">7.4.</span> Доступ к персональным данным предоставляется только уполномоченным работникам Оператора и получателям, для которых обработка данных необходима в целях, предусмотренных настоящей Политикой, при условии соблюдения ими режима конфиденциальности.</p>
+          <p class="clause"><span class="cn">7.5.</span> Оператор определяет структурное подразделение или должностное лицо, ответственное за организацию обработки и защиты персональных данных, в соответствии с Законом Республики Узбекистан «О персональных данных».</p>
+          <p class="clause"><span class="cn">7.6.</span> Базы персональных данных, подлежащие обязательному хранению на территории Республики Узбекистан, регистрируются Оператором в Государственном реестре баз персональных данных в порядке, установленном Законом Республики Узбекистан «О персональных данных».</p>
+          <p class="clause"><span class="cn">7.7.</span> Персональные данные подлежат уничтожению при достижении цели их обработки, при отзыве Пользователем согласия, по истечении срока обработки, определённого согласием, а также при вступлении в законную силу решения суда.</p>
+        </section>
+        <section class="sec" id="ru-s8" data-n="8" aria-labelledby="ru-s8-h">
+          <h2 id="ru-s8-h"><span class="num" aria-hidden="true">8</span><span>Изменения Политики и применимое законодательство</span></h2>
+          <p class="clause"><span class="cn">8.1.</span> Оператор вправе вносить изменения в настоящую Политику в одностороннем порядке. Пользователи уведомляются о существенных изменениях через Платформу или иные каналы связи в течение 3 (трёх) рабочих дней с момента внесения изменений.</p>
+          <p class="clause"><span class="cn">8.2.</span> В случае несогласия с обновлённой Политикой Пользователь обязуется незамедлительно прекратить использование Платформы и направить отзыв согласия на обработку персональных данных.</p>
+          <p class="clause"><span class="cn">8.3.</span> Настоящая Политика и все отношения между Пользователем и Оператором регулируются законодательством Республики Узбекистан.</p>
+          <p class="clause"><span class="cn">8.4.</span> Настоящее Политика опубликована на русском, английском и узбекском языках. В случае возникновения расхождений или противоречий между языковыми версиями преимущественную силу имеет текст Политики, изложенный на русском языке.</p>
+        </section>
+        <section class="sec" id="ru-s9" data-n="9" aria-labelledby="ru-s9-h">
+          <h2 id="ru-s9-h"><span class="num" aria-hidden="true">9</span><span>Взаимодействие с Пользователями и контактные данные</span></h2>
+          <p class="clause"><span class="cn">9.1.</span> По вопросам, связанным с обработкой персональных данных и настоящей Политикой, Пользователь может обращаться к Оператору по следующим реквизитам:</p>
+          <dl class="contacts">
+            <dt>Оператор</dt><dd>ООО «ANOR TECH»</dd>
+            <dt>Адрес</dt><dd>100047, Республика Узбекистан, г. Ташкент, Яшнабадский район, ул. Шахрисабз, д. 85</dd>
+            <dt>Адрес электронной почты</dt><dd><a href="mailto:info@anortech.uz">info@anortech.uz</a></dd>
+            <dt>Телефон</dt><dd><a href="tel:+998910133580">+998 91 013 35 80</a></dd>
+          </dl>
+        </section>
+      </article>
+      <article class="doc" data-l="uz" lang="uz">
+        <div class="preamble">
+          <p>Ushbu Maxfiylik siyosati (bundan buyon — «Siyosat») «ANOR TECH» masʼuliyati cheklangan jamiyatining (Toshkent sh., Oʻzbekiston Respublikasi) (bundan buyon — «Operator», «ANOR TECH») rasmiy hujjati boʻlib, «ANOR-ID» Platformasidan foydalanuvchi jismoniy shaxslarning shaxsga doir maʼlumotlarini yigʻish, qayta ishlash, saqlash, foydalanish, uzatish, yangilash, egasizlantirish, bloklash va o‘chirish tartibini belgilaydi. Ushbu Siyosatning amal qilishi Operator va (yoki) uning hamkorlari «ANOR-ID» Platformasidan foydalanish jarayonida, shuningdek Operator tomonidan Foydalanuvchiga xizmatlar koʻrsatishga qaratilgan har qanday boshqa kelishuv va shartnomalarni bajarish jarayonida jismoniy shaxs (bundan buyon — «Foydalanuvchi») toʻgʻrisida oladigan barcha maʼlumotlarga tatbiq etiladi.</p>
+          <p>«ANOR-ID» Platformasi Foydalanuvchilarni identifikatsiya qilish, autentifikatsiya qilish va verifikatsiya qilish hamda Foydalanuvchining topshirigʻiga koʻra uning shaxsga doir maʼlumotlari almashinuvini Operator, «MyID» davlat tizimi va Operator Hamkorlari oʻrtasida tashkil etish uchun moʻljallangan. Shaxsga doir maʼlumotlarni qayta ishlash quyidagi tartibda amalga oshiriladi: Foydalanuvchi Operator Platformasida mobil telefon raqamini kiritadi va uni bir martalik parol (OTP) bilan tasdiqlaydi, shuningdek «ANOR-ID» ilovasida va (yoki) ONEID tizimida shaxsga doir maʼlumotlarni qayta ishlash va uzatishga rozilik beradi; shundan soʻng Operator shaxsga doir maʼlumotlarning dolzarbligini tasdiqlash va Foydalanuvchining biometrik identifikatsiyadan oʻtishi uchun «MyID» soʻrov yuboradi. Foydalanuvchi identifikatsiyadan bevosita «MyID» tizimida oʻtadi. Tasdiqni olgach, Operator identifikatsiya natijasini va Foydalanuvchining shaxsga doir maʼlumotlarini Foydalanuvchi xizmat olishni istagan Hamkorga, Hamkorning ilovasida (xizmatida) Foydalanuvchini roʻyxatdan oʻtkazish, identifikatsiya qilish va shaxsini tasdiqlashni soddalashtirish uchun zarur boʻlgan hajmda yuboradi.</p>
+          <p>Foydalanuvchining «ANOR-ID» ilovasi orqali bildiriladigan alohida topshirigʻiga koʻra, Operator shuningdek Foydalanuvchi ilgari oʻz shaxsga doir maʼlumotlarini taqdim etgan boshqa Hamkorlardan Foydalanuvchining dolzarb shaxsga doir maʼlumotlarini soʻraydi va oladi — ularni keyinchalik Foydalanuvchi identifikatsiyadan oʻtishni istagan Hamkorga uzatish, shuningdek Foydalanuvchining Hamkorlardagi shaxsga doir maʼlumotlarini yangilash maqsadida. Bunday harakatlar faqat «ANOR-ID» ilovasida rasmiylashtiriladigan Foydalanuvchining roziligi va topshirigʻi asosida amalga oshiriladi.</p>
+          <p>Operator Foydalanuvchining shaxsga doir maʼlumotlarini ularni qayta ishlash maqsadlariga erishilganidan soʻng, shu jumladan maʼlumotlar Hamkorga uzatilganidan soʻng saqlamaydi, bundan ularni keyinchalik saqlash Oʻzbekiston Respublikasi qonunchiligida bevosita nazarda tutilgan hollar mustasno.</p>
+          <p>Foydalanuvchi oʻzining shaxsga doir maʼlumotlarini qayta ishlashga, shuningdek ularni «MyID» tizimi va Operator Hamkorlariga uzatish hamda ulardan olishga ushbu Siyosatda bayon etilgan shartlar asosida rozilik beradi.</p>
+          <p>«ANOR-ID» Platformasidan foydalanishni boshlashdan oldin Foydalanuvchi «ANOR-ID» ilovasida va (yoki) ONEID tizimida shaxsga doir maʼlumotlarni qayta ishlashga rozilik berishi hamda ushbu Siyosat shartlari bilan diqqat bilan tanishib chiqishi lozim. Platformadan foydalanishni boshlash, telefon raqamini bir martalik parol (OTP) bilan tasdiqlash va shaklda tegishli belgini (rozilikni) qoʻyish orqali Foydalanuvchi ushbu Siyosat shartlariga toʻliq va soʻzsiz roziligini hamda oʻzining shaxsga doir maʼlumotlarini unda bayon etilgan shartlar asosida qayta ishlashga roziligini bildiradi.</p>
+        </div>
+        <section class="sec" id="uz-s1" data-n="1" aria-labelledby="uz-s1-h">
+          <h2 id="uz-s1-h"><span class="num" aria-hidden="true">1</span><span>Atamalar va taʼriflar</span></h2>
+          <dl class="defs">
+            <div class="def"><dt>«ANOR-ID» Platformasi (bundan buyon — «Platforma», «Xizmat»)</dt><dd>ANOR TECH ning dasturiy-apparat majmuasi boʻlib, u Foydalanuvchi shaxsini identifikatsiya qilish, autentifikatsiya qilish va verifikatsiya qilishni, uning shaxsga doir maʼlumotlarini yigʻish va qayta ishlashni, «MyID» davlat tizimiga soʻrov yuborishni, identifikatsiya tasdigʻini olishni, shuningdek Foydalanuvchini identifikatsiya qilish, verifikatsiya qilish va uning ANOR TECH Hamkorlarining servislariga (xizmatlariga) kirish imkonini olishi maqsadida Operator, «MyID» tizimi va Hamkorlar oʻrtasida soʻrovlar yuborish va Foydalanuvchining shaxsga doir maʼlumotlari almashinuvini taʼminlaydi.</dd></div>
+            <div class="def"><dt>Operator</dt><dd>«ANOR TECH» masʼuliyati cheklangan jamiyati — shaxsga doir maʼlumotlar bazasining mulkdori va operatori sifatida ish koʻruvchi (Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuni 4-moddasi), shaxsga doir maʼlumotlarni qayta ishlashni tashkil etuvchi va (yoki) amalga oshiruvchi, shuningdek shaxsga doir maʼlumotlarni qayta ishlash maqsadlarini, qayta ishlanishi lozim boʻlgan shaxsga doir maʼlumotlar tarkibini va shaxsga doir maʼlumotlar bilan bajariladigan harakatlarni belgilovchi yuridik shaxs.</dd></div>
+            <div class="def"><dt>Foydalanuvchi</dt><dd>identifikatsiya qilish, verifikatsiya qilish va ANOR TECH Hamkorlarining servislariga (xizmatlariga) kirish imkonini olish maqsadida «ANOR-ID» Platformasidan foydalanuvchi jismoniy shaxs.</dd></div>
+            <div class="def"><dt>Foydalanuvchi akkaunti (profil)</dt><dd>Foydalanuvchining Platformadagi maʼlumotlari majmui boʻlib, roʻyxatdan oʻtish chogʻida yaratiladi hamda Foydalanuvchini identifikatsiya qilish va Platforma funksionaliga kirishni taʼminlaydi; hisob yozuviga kirish Foydalanuvchining paroli bilan himoyalanadi.</dd></div>
+            <div class="def"><dt>Identifikatsiya</dt><dd>Foydalanuvchining shaxsini shaxsni tasdiqlovchi hujjatlar va (yoki) davlat axborot tizimlarida, shu jumladan «MyID» tizimida mavjud maʼlumotlar asosida aniqlash boʻyicha tadbirlar majmui.</dd></div>
+            <div class="def"><dt>Autentifikatsiya</dt><dd>Foydalanuvchi taqdim etgan identifikatorning unga tegishliligini tekshirish (haqiqiyligini tasdiqlash), shu jumladan bir martalik parol (OTP) va (yoki) hisob yozuvi paroli vositasida.</dd></div>
+            <div class="def"><dt>Verifikatsiya (tasdiqlash)</dt><dd>shaxsga doir maʼlumotlarning ishonchliligi va dolzarbligini tekshirish hamda ularning Foydalanuvchiga tegishliligini tasdiqlash boʻlib, Operator tomonidan «MyID» tizimiga soʻrov yuborish va Foydalanuvchining «MyID» tizimida identifikatsiyadan oʻtishi orqali amalga oshiriladi.</dd></div>
+            <div class="def"><dt>Bir martalik parol (OTP)</dt><dd>Foydalanuvchi koʻrsatgan mobil telefon raqamiga yuboriladigan noyob raqamli kod boʻlib, raqamning Foydalanuvchiga tegishliligini tasdiqlashga xizmat qiladi; OTP ni kiritishga cheklangan miqdordagi urinishlar (uchtagacha urinish) yoʻl qoʻyiladi.</dd></div>
+            <div class="def"><dt>Parol</dt><dd>Foydalanuvchi tomonidan belgilanadigan va autentifikatsiya qilish hamda hisob yozuviga kirishni himoya qilish uchun ishlatiladigan maxfiy belgilar ketma-ketligi; parol Operator tomonidan faqat qaytarilmas tarzda oʻzgartirilgan (xeshlangan) koʻrinishda saqlanadi.</dd></div>
+            <div class="def"><dt>Xeshlash</dt><dd>Foydalanuvchining shaxsga doir maʼlumotlarini, shu jumladan bir necha shaxsga doir maʼlumotlarning barqaror birikmasini, dastlabki maʼlumotlarni tiklash imkonini bermaydigan, qatʼiy uzunlikdagi noyob qiymatga (xeshlash natijasiga) qaytarilmas kriptografik oʻzgartirish jarayoni. Operator xeshlashni Foydalanuvchi parolini saqlash uchun, shuningdek Platforma maʼlumotlar bazasida Foydalanuvchini qidirish, bir qiymatli identifikatsiya qilish hamda maʼlumotlarning oʻzini oshkor qilmagan holda shaxsga doir maʼlumotlarning dolzarbligi va yaxlitligini solishtirish uchun, shu jumladan Foydalanuvchini takroriy identifikatsiya qilishda va Hamkorlar bilan maʼlumot almashishda faqat shu maqsadlarda ishlatiladigan shaxsga doir maʼlumotlarning barqaror birikmalari xeshlash natijalarini shakllantirish uchun qoʻllaydi; Foydalanuvchini maʼlumotlar oshkor boʻlishidan himoya qilish maqsadida ishlatiladigan birikmalar tarkibi oshkor etilmaydi. Xeshlash natijalari dastlabki shaxsga doir maʼlumotlarni tiklash imkonini bermaydi, Operator tomonidan ochiq koʻrinishda saqlanmaydi va Operator uchun koʻrish uchun ochiq emas.</dd></div>
+            <div class="def"><dt>Kesh (sessiya maʼlumotlarini keshlash)</dt><dd>Foydalanuvchining shaxsga doir maʼlumotlarini faqat ularni Hamkorga uzatish uchun zarur boʻlgan muddatga Platformaning operativ (vaqtinchalik) xotirasida vaqtincha saqlash; maʼlumotlar Hamkorga uzatilganidan soʻng kesh tozalanishi lozim.</dd></div>
+            <div class="def"><dt>«MyID»</dt><dd>Oʻzbekiston Respublikasining jismoniy shaxslarni masofadan biometrik identifikatsiya qilish davlat tizimi boʻlib, Operator unga soʻrov yuboradi va Foydalanuvchi shaxsga doir maʼlumotlarning dolzarbligini tasdiqlash va biometrik identifikatsiyadan oʻtish uchun unda identifikatsiyadan oʻtadi.</dd></div>
+            <div class="def"><dt>ONEID</dt><dd>yagona identifikatsiya tizimi boʻlib, uning vositasida Foydalanuvchi oʻzining shaxsga doir maʼlumotlarini qayta ishlash va Operatorga uzatishga rozilik berishi mumkin; u «ANOR-ID» ilovasida bevosita rozilik berish bilan bir qatorda qoʻllaniladi.</dd></div>
+            <div class="def"><dt>Vakolatli davlat organi</dt><dd>Oʻzbekiston Respublikasi Vazirlar Mahkamasi huzuridagi Davlat personallashtirish markazi — shaxsga doir maʼlumotlar sohasidagi vakolatli davlat organi boʻlib, shaxsga doir maʼlumotlar toʻgʻrisidagi qonunchilikka rioya etilishi ustidan davlat nazoratini amalga oshiradi va Shaxsga doir maʼlumotlar bazalarining davlat reyestrini yuritadi (Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuni 8-moddasi).</dd></div>
+            <div class="def"><dt>Hamkor</dt><dd>ANOR TECH bilan shartnomaviy munosabatlarda boʻlgan yuridik shaxs yoki yakka tartibdagi tadbirkor boʻlib, Foydalanuvchi undan xizmat olishni istaydi va Operator unga Hamkorning ilovalarida (servislarida) Foydalanuvchini roʻyxatdan oʻtkazish, identifikatsiya qilish va tasdiqlashni hamda hujjatlarni (shartnomalarni) shakllantirishni soddalashtirish maqsadida identifikatsiya tasdigʻi va Foydalanuvchining shaxsga doir maʼlumotlarini uzatadi, shuningdek Foydalanuvchi ilgari oʻz shaxsga doir maʼlumotlarini taqdim etgan va Operator Foydalanuvchining topshirigʻiga koʻra undan dolzarb shaxsga doir maʼlumotlarni soʻraydigan yoki ularni yangilashni amalga oshiradigan Hamkor.</dd></div>
+            <div class="def"><dt>JShShIR</dt><dd>jismoniy shaxsning shaxsiy identifikatsiya raqami — 14 ta raqamdan iborat yagona noyob identifikator boʻlib, davlat, bank va boshqa xizmatlarni koʻrsatishda shaxsni identifikatsiya qilish uchun ishlatiladi.</dd></div>
+            <div class="def"><dt>Shaxsga doir maʼlumotlar</dt><dd>elektron, qogʻoz va (yoki) boshqa moddiy tashuvchida qayd etilgan, muayyan jismoniy shaxsga taalluqli yoki uni identifikatsiya qilish imkonini beruvchi, Foydalanuvchi tomonidan taqdim etilgan yoxud Operator tomonidan belgilangan tartibda olingan maʼlumotlar.</dd></div>
+            <div class="def"><dt>Biometrik maʼlumotlar</dt><dd>Foydalanuvchining fiziologik va biologik xususiyatlarini (shu jumladan yuz tasvirini) tavsiflovchi, ular asosida «MyID» tizimida uning biometrik identifikatsiyasi amalga oshiriladigan maʼlumotlar.</dd></div>
+            <div class="def"><dt>Shaxsga doir maʼlumotlar subyektining roziligi</dt><dd>Foydalanuvchining ixtiyoriy, aniq, xabardor va ongli irodasi ifodasi boʻlib, u bilan Foydalanuvchi oʻzining shaxsga doir maʼlumotlarini qayta ishlashga, ularni Operator Hamkorlariga uzatishga va Hamkorlardan olishga ruxsat beradi, shuningdek Operatorga tegishli harakatlarni bajarishni topshiradi; rozilik elektron shaklda — telefon raqamini bir martalik parol (OTP) bilan tasdiqlash va «ANOR-ID» ilovasida va (yoki) ONEID tizimida rozilik belgisini qoʻyish yoʻli bilan, shu jumladan «MyID» tizimida biometrik maʼlumotlarni qayta ishlashga nisbatan bildiriladi (Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuni 21- va 26-moddalari).</dd></div>
+            <div class="def"><dt>Shaxsga doir maʼlumotlarni qayta ishlash</dt><dd>Operator tomonidan Foydalanuvchidan oldindan olingan rozilik va (yoki) topshiriq asosida amalga oshiriladigan bir yoki bir necha harakatlar majmui boʻlib, ularga Foydalanuvchining shaxsga doir maʼlumotlarini yigʻish, ularni vaqtincha saqlash (keshlash), «MyID» tizimiga soʻrov yuborish, maʼlumotlarni, shu jumladan biometrik maʼlumotlarni «MyID» tizimida tasdiqlash (verifikatsiya qilish), Hamkorlardan dolzarb shaxsga doir maʼlumotlarni soʻrash va olish, Hamkorlardagi shaxsga doir maʼlumotlarni yangilash, shuningdek tasdiqlash natijasi va shaxsga doir maʼlumotlarni Operator Hamkoriga uzatish kiradi. Operator Foydalanuvchining shaxsga doir maʼlumotlarini ularni qayta ishlash maqsadlariga erishilganidan soʻng, shu jumladan maʼlumotlar Hamkorga uzatilganidan soʻng saqlamaydi; «MyID» tizimidan va Hamkorlardan olingan shaxsga doir maʼlumotlar vaqtinchalik saqlash joyiga (keshga) joylashtiriladi va Hamkorga uzatilganidan soʻng oʻchiriladi. Hisob yozuvining ishlashi uchun Operator faqat Foydalanuvchining mobil telefon raqamini, shuningdek qaytarilmas tarzda xeshlangan koʻrinishda parol va shaxsga doir maʼlumotlarning barqaror birikmalari xeshlash natijalarini saqlaydi. Ayrim maʼlumotlarni keyinchalik saqlash faqat Oʻzbekiston Respublikasi qonunchiligida bevosita nazarda tutilgan hollarda mumkin.</dd></div>
+            <div class="def"><dt>Shaxsga doir maʼlumotlarni oluvchi</dt><dd>ushbu Siyosatga va qonunchilikka muvofiq Foydalanuvchining shaxsga doir maʼlumotlari uzatiladigan hamda ularning maxfiyligi va himoyasini taʼminlashi shart boʻlgan yuridik shaxs («MyID» tizimi, Hamkorlar, davlat organlari kiradi).</dd></div>
+            <div class="def"><dt>Uchinchi shaxs</dt><dd>davlat organlari, «MyID» tizimi, Hamkorlar, xizmat koʻrsatuvchilar va Operator yoki Foydalanuvchi boʻlmagan, biroq identifikatsiya qilish, verifikatsiya qilish, shaxsga doir maʼlumotlarni qayta ishlash yoki Foydalanuvchiga xizmatlar koʻrsatishda ishtirok etuvchi har qanday boshqa shaxs.</dd></div>
+            <div class="def"><dt>Elektron xabarnoma</dt><dd>Platforma tomonidan mobil qurilmaga (SMS, PUSH-xabar) va (yoki) Foydalanuvchining elektron pochta manziliga Internet tarmogʻi va (yoki) mobil aloqa orqali yuboriladigan standart shakldagi qisqa xabarnoma.</dd></div>
+          </dl>
+        </section>
+        <section class="sec" id="uz-s2" data-n="2" aria-labelledby="uz-s2-h">
+          <h2 id="uz-s2-h"><span class="num" aria-hidden="true">2</span><span>Umumiy qoidalar</span></h2>
+          <p class="clause"><span class="cn">2.1.</span> Ushbu Siyosat «ANOR-ID» Platformasi yordamida identifikatsiya va verifikatsiyadan oʻtayotgan Foydalanuvchilarning shaxsga doir maʼlumotlarini qayta ishlash va himoya qilish tartibini belgilaydi hamda Oʻzbekiston Respublikasining Qonuni va Oʻzbekiston Respublikasining boshqa normativ-huquqiy hujjatlariga muvofiq ishlab chiqilgan.</p>
+          <p class="clause"><span class="cn">2.2.</span> Foydalanuvchining shaxsga doir maʼlumotlarini qayta ishlash Operator tomonidan Foydalanuvchining roziligi va (yoki) topshirigʻi asosida, Foydalanuvchi tomoni boʻlgan shartnomani (Foydalanuvchi kelishuvini) bajarish maqsadida yoxud shunday shartnoma tuzilgunga qadar Foydalanuvchining soʻrovi boʻyicha choralar koʻrish maqsadida, shuningdek Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuni 18-moddasida nazarda tutilgan boshqa hollarda amalga oshiriladi.</p>
+          <p class="clause"><span class="cn">2.3.</span> Foydalanuvchi mobil telefon raqamini bir martalik parol (OTP) bilan tasdiqlab va Platformaning tegishli shaklida mustaqil ravishda belgi qoʻyib, shuningdek ONEID tizimida rozilik berib, ushbu Siyosat shartlariga oʻzining toʻliq roziligini hamda oʻzining shaxsga doir maʼlumotlarini Operator, «MyID» tizimi va ANOR TECH Hamkorlari tomonidan ushbu Siyosatda nazarda tutilgan maqsadlarda qayta ishlash, uzatish va olishga roziligini bildiradi.</p>
+          <p class="clause"><span class="cn">2.4.</span> Foydalanuvchi shaxsga doir maʼlumotlarni, shu jumladan Foydalanuvchining oʻzi ANOR TECH ga bergan maʼlumotlarni uzatishga, shuningdek Foydalanuvchi kelishuvi va ushbu Siyosat doirasida «MyID» tizimi va Hamkorlardan shaxsga doir maʼlumotlarni olishga hamda bunday maʼlumotlarni Hamkorlarning ilovalarida Foydalanuvchini identifikatsiya qilish va verifikatsiya qilish hamda hujjatlarni shakllantirish maqsadida keyinchalik Hamkorlarga uzatishga rozilik bildiradi.</p>
+          <p class="clause"><span class="cn">2.5.</span> Foydalanuvchi Operatorga «ANOR-ID» ilovasida rasmiylashtiriladigan oʻz soʻroviga koʻra, Foydalanuvchi ilgari oʻz shaxsga doir maʼlumotlarini taqdim etgan boshqa Hamkorlarga soʻrovlar yuborishni, ulardan dolzarb shaxsga doir maʼlumotlarni olishni va ularni Foydalanuvchi identifikatsiyadan oʻtishni istagan Hamkorga uzatishni, shuningdek Foydalanuvchining Hamkorlardagi shaxsga doir maʼlumotlarini yangilashni (dolzarblashtirishni) topshiradi. Koʻrsatilgan harakatlar faqat Foydalanuvchining «ANOR-ID» ilovasi orqali bildirilgan roziligi va topshirigʻi boʻyicha amalga oshiriladi.</p>
+          <p class="clause"><span class="cn">2.6.</span> Operator Foydalanuvchining shaxsga doir maʼlumotlarini ularni qayta ishlash maqsadlariga erishilganidan soʻng saqlamaydi. Shaxsga doir maʼlumotlarni saqlash muddati ularni yigʻish va qayta ishlash maqsadlariga erishilishi (shu jumladan maʼlumotlarni Hamkorga uzatish) bilan cheklanadi, biroq Foydalanuvchi shaxsga doir maʼlumotlarni qayta ishlashga rozilikni qaytarib olish toʻgʻrisida yuborgan paytdan uzoq emas. Qayta ishlash maqsadlariga erishilganda, shuningdek rozilik qaytarib olinganligi haqida xabar olinganda shaxsga doir maʼlumotlar yoʻq qilinishi lozim, bundan ularni keyinchalik saqlash Oʻzbekiston Respublikasi qonunchiligida bevosita nazarda tutilgan hollar mustasno.</p>
+          <p class="clause"><span class="cn">2.7.</span> Operator «MyID» tizimidan va Hamkorlardan ularni Hamkorga uzatish maqsadida oladigan shaxsga doir maʼlumotlar faqat maʼlumotlarni Hamkorga uzatish uchun zarur boʻlgan muddatga vaqtinchalik saqlash joyiga (keshga) joylashtiriladi. Maʼlumotlar Hamkorga uzatilganidan soʻng shaxsga doir maʼlumotlar mavjud kesh tozalanishi lozim.</p>
+          <p class="clause"><span class="cn">2.8.</span> Operator Foydalanuvchining shaxsga doir maʼlumotlarini Platforma yordamida avtomatlashtirilgan tarzda qayta ishlashni amalga oshiradi. Identifikatsiya va verifikatsiya bilan bogʻliq qarorlar algoritmlar va maʼlumotlar tahlili asosida avtomatik ravishda qabul qilinishi mumkin. Bunday yondashuv, xususan, quyidagilar uchun qoʻllaniladi:</p>
+          <ul class="bullets">
+            <li>firibgarlik harakatlarini aniqlash va oldini olish hamda Foydalanuvchini moliyaviy yoʻqotishlardan himoya qilish;</li>
+            <li>«MyID» tizimiga avtomatik ravishda soʻrov yuborish va olingan shaxsni tasdiqlash natijasini qayta ishlash;</li>
+            <li>Platforma maʼlumotlar bazasida Foydalanuvchini qidirish va shaxsga doir maʼlumotlar xeshlash natijalari boʻyicha maʼlumotlarning dolzarbligini solishtirish.</li>
+          </ul>
+          <p class="clause"><span class="cn">2.9.</span> Shaxsga doir maʼlumotlarni avtomatlashtirilgan tarzda qayta ishlash, shu jumladan faqat avtomatlashtirilgan qayta ishlash asosida qarorlar qabul qilish, Foydalanuvchining elektron shaklda bildirilgan roziligi asosida va (yoki) Foydalanuvchi kelishuvini bajarish maqsadida amalga oshiriladi. Operator Foydalanuvchiga bunday qarorlarni qabul qilish tartibini va ularning mumkin boʻlgan huquqiy oqibatlarini tushuntiradi.</p>
+          <p class="clause"><span class="cn">2.10.</span> Foydalanuvchi oʻzining huquqlari va qonuniy manfaatlariga daxl qiluvchi, faqat shaxsga doir maʼlumotlarini avtomatlashtirilgan tarzda qayta ishlash asosida qabul qilingan qarorga eʼtiroz bildirishga haqli. Operator bunday eʼtirozni koʻrib chiqadi va uni koʻrib chiqish natijalari toʻgʻrisida Foydalanuvchini 10 (oʻn) kun ichida yozma shaklda xabardor qiladi.</p>
+          <p class="clause"><span class="cn">2.11.</span> Shaxsga doir maʼlumotlarni qayta ishlashga, shu jumladan avtomatlashtirilgan vositalar bilan qayta ishlashga rozilik qaytarib olingan taqdirda, Platforma xizmatlarini koʻrsatish imkonsiz boʻlib qoladi va Foydalanuvchi Platformadan har qanday foydalanishni toʻxtatishi shart.</p>
+        </section>
+        <section class="sec" id="uz-s3" data-n="3" aria-labelledby="uz-s3-h">
+          <h2 id="uz-s3-h"><span class="num" aria-hidden="true">3</span><span>Platforma tomonidan yigʻiladigan va qayta ishlanadigan Foydalanuvchilar toʻgʻrisidagi maʼlumotlar</span></h2>
+          <p class="clause"><span class="cn">3.1.</span> Ushbu Siyosat doirasida Foydalanuvchining shaxsiy axboroti deganda maʼlumotlarning quyidagi toifalari tushuniladi.</p>
+          <p class="clause"><span class="cn">3.2.</span> Roʻyxatdan oʻtish, identifikatsiya qilish va Platformadan foydalanish chogʻida Foydalanuvchi tomonidan mustaqil taqdim etiladigan shaxsga doir maʼlumotlar:</p>
+          <ul class="bullets">
+            <li>mobil telefon raqami (identifikatsiyani boshlash uchun Foydalanuvchi tomonidan taqdim etiladi);</li>
+            <li>raqamning Foydalanuvchiga tegishliligini tasdiqlovchi bir martalik parol (OTP);</li>
+            <li>tugʻilgan sana;</li>
+            <li>jismoniy shaxsning shaxsiy identifikatsiya raqami (JShShIR);</li>
+            <li>hisob yozuvi paroli (faqat xeshlangan koʻrinishda saqlanadi).</li>
+          </ul>
+          <p class="clause"><span class="cn">3.3.</span> Operator tomonidan identifikatsiya va verifikatsiya natijalari boʻyicha «MyID» tizimidan, shuningdek Foydalanuvchining topshirigʻiga koʻra Hamkorlardan olinadigan shaxsga doir maʼlumotlar:</p>
+          <ul class="bullets">
+            <li>familiyasi, ismi, otasining ismi (FISh);</li>
+            <li>tugʻilgan sana va joy;</li>
+            <li>shaxsni tasdiqlovchi hujjatning turi, seriyasi va raqami (pasport maʼlumotlari);</li>
+            <li>jismoniy shaxsning shaxsiy identifikatsiya raqami (JShShIR);</li>
+            <li>mobil telefon raqami;</li>
+            <li>manzil (viloyat, shahar, tuman, koʻcha, pochta indeksi, mahalla (MFY)).</li>
+          </ul>
+          <p class="clause"><span class="cn">3.4.</span> «MyID» tizimi orqali shaxsni tasdiqlashda qayta ishlanadigan biometrik maʼlumotlar:</p>
+          <ul class="bullets">
+            <li>yuzni tanib olish uchun qurilma kamerasi orqali olinadigan yuz tasviri (fotosurat);</li>
+            <li>«MyID» tizimi qaytaradigan biometrik solishtirish natijasi.</li>
+          </ul>
+          <p>Biometrik maʼlumotlar faqat identifikatsiya va verifikatsiya maqsadlarida qayta ishlanadi, vakolatli davlat organining «MyID» tizimida Oʻzbekiston Respublikasi hududida Oʻzbekiston Respublikasi qonunchiligiga muvofiq saqlanadi va qayta ishlanadi. Operator Foydalanuvchining biometrik maʼlumotlarini saqlamaydi.</p>
+          <p class="clause"><span class="cn">3.5.</span> Platforma tomonidan shakllantiriladigan xizmat (texnik) maʼlumotlari: shaxsga doir maʼlumotlar xeshlash natijalari, identifikatsiya sessiyalari identifikatorlari, Foydalanuvchining Hamkorga bogʻlanish holati toʻgʻrisidagi maʼlumotlar.</p>
+          <p class="clause"><span class="cn">3.6.</span> Platforma ishida quyidagi texnologiyalar va qurilma ruxsatlaridan foydalaniladi:</p>
+          <ul class="bullets">
+            <li>Kamera — shaxsni verifikatsiya qilish va hujjatlarni skanerlash uchun tasvirlarni (videoni) olish;</li>
+            <li>Biometriya — xavfsizlik darajasi va qulaylikni oshirish uchun biometrik autentifikatsiya (yuzni tanib olish).</li>
+          </ul>
+          <p class="clause"><span class="cn">3.7.</span> Operator Foydalanuvchi toʻgʻrisidagi maʼlumotlarni uchinchi shaxslardan («MyID» tizimi, Hamkorlar) ular bilan tuzilgan kelishuvlarni bajarish doirasida va Foydalanuvchining topshirigʻiga koʻra, Foydalanuvchini identifikatsiya qilish, verifikatsiya qilish va unga xizmatlar koʻrsatish uchun zarur boʻlgan hajmda olishi mumkin.</p>
+        </section>
+        <section class="sec" id="uz-s4" data-n="4" aria-labelledby="uz-s4-h">
+          <h2 id="uz-s4-h"><span class="num" aria-hidden="true">4</span><span>Shaxsga doir maʼlumotlarni yigʻish va qayta ishlash maqsadlari</span></h2>
+          <p class="clause"><span class="cn">4.1.</span> Operator faqat Foydalanuvchini identifikatsiya qilish va verifikatsiya qilish hamda uning topshiriqlarini bajarish uchun zarur boʻlgan shaxsga doir maʼlumotlarni yigʻadi va qayta ishlaydi, bundan Oʻzbekiston Respublikasi qonunchiligi ayrim maʼlumotlarni saqlashni majburiy qilib qoʻyadigan hollar mustasno.</p>
+          <p class="clause"><span class="cn">4.2.</span> Foydalanuvchining shaxsga doir maʼlumotlari quyidagi maqsadlarda qayta ishlanadi:</p>
+          <ul class="leads">
+            <li><strong>Roʻyxatdan oʻtish va foydalanuvchi akkauntini yaratish</strong> — telefon raqamini tasdiqlash (OTP), shaxsga doir maʼlumotlarni xeshlash, hisob yozuvini yaratish va Foydalanuvchi parolini belgilash;</li>
+            <li><strong>Foydalanuvchini identifikatsiya qilish</strong> — taqdim etilgan maʼlumotlar va «MyID» tizimi maʼlumotlari asosida Foydalanuvchining shaxsini aniqlash;</li>
+            <li><strong>Autentifikatsiya</strong> — birlamchi va takroriy kirishda hisob yozuvining Foydalanuvchiga tegishliligini tekshirish (OTP va (yoki) parol);</li>
+            <li><strong>Verifikatsiya (tasdiqlash)</strong> — maʼlumotlarning dolzarbligini tasdiqlash va Foydalanuvchining biometrik identifikatsiyasi uchun «MyID» tizimiga soʻrov yuborish va Foydalanuvchining «MyID» tizimida identifikatsiyadan oʻtishi;</li>
+            <li><strong>Tasdiq va maʼlumotlarni Hamkorlarga uzatish</strong> — Foydalanuvchi xizmat olishni istagan Hamkorga identifikatsiya tasdigʻi natijasi va shaxsga doir maʼlumotlarni (shu jumladan JShShIR, FISh, telefon raqami va pasport maʼlumotlarini) tegishli Hamkor uchun ruxsat etilgan hajmda taqdim etish;</li>
+            <li><strong>Foydalanuvchining topshirigʻiga koʻra boshqa Hamkorlar bilan maʼlumot almashish</strong> — Foydalanuvchining topshirigʻiga koʻra u ilgari bunday maʼlumotlarni taqdim etgan Hamkorlardan dolzarb shaxsga doir maʼlumotlarni soʻrash va olish, ularni Foydalanuvchi identifikatsiyadan oʻtishni istagan Hamkorga uzatish, shuningdek Foydalanuvchining Hamkorlardagi shaxsga doir maʼlumotlarini yangilash (dolzarblashtirish);</li>
+            <li><strong>Hujjatlarni shakllantirish</strong> — Foydalanuvchining tasdiqlangan shaxsga doir maʼlumotlari asosida hujjatlarni (shu jumladan shartnomalarni) shakllantirish va oldindan toʻldirish;</li>
+            <li><strong>Firibgarlikning oldini olish va tavakkalchilikni boshqarish</strong> — noqonuniy foydalanish, takrorlanish yoki firibgarlik arizalarini aniqlash va oldini olish, shu jumladan shaxsga doir maʼlumotlar xeshlash natijalarini solishtirish orqali;</li>
+            <li><strong>Foydalanuvchi bilan bogʻlanish</strong> — Platformadan foydalanish bilan bogʻliq xabarnomalar, soʻrovlar va maʼlumotlarni yuborish, Foydalanuvchining murojaat va arizalarini koʻrib chiqish;</li>
+            <li><strong>Xavfsizlikni taʼminlash</strong> — xavfsizlik protokollariga rioya qilish, ruxsatsiz kirish va firibgarlikdan himoya qilish;</li>
+            <li><strong>Xizmatlar sifatini yaxshilash</strong> — shaxssizlashtirilgan maʼlumotlar asosida statistik va tahliliy tadqiqotlar oʻtkazish, Platforma funksionalligini oshirish va texnik nosozliklarni bartaraf etish;</li>
+            <li><strong>Qonunchilik talablarini bajarish</strong> — Oʻzbekiston Respublikasi normativ-huquqiy hujjatlari talablariga rioya qilish, hisobot yuritish va vakolatli organlar bilan oʻzaro hamkorlik qilish.</li>
+          </ul>
+        </section>
+        <section class="sec" id="uz-s5" data-n="5" aria-labelledby="uz-s5-h">
+          <h2 id="uz-s5-h"><span class="num" aria-hidden="true">5</span><span>Shaxsga doir maʼlumotlarni qayta ishlash va ularni uchinchi shaxslarga uzatish shartlari</span></h2>
+          <p class="clause"><span class="cn">5.1.</span> Operator Foydalanuvchilarning shaxsga doir maʼlumotlarini Oʻzbekiston Respublikasi qonunchiligiga, ushbu Siyosatga, muayyan servislarni taqdim etish shartlariga va ichki reglamentlarga muvofiq qayta ishlaydi.</p>
+          <p class="clause"><span class="cn">5.2.</span> «ANOR-ID» Platformasida yangi Foydalanuvchini birlamchi identifikatsiya qilishda shaxsga doir maʼlumotlarni qayta ishlash va uzatish tartibi:</p>
+          <ol class="steps">
+            <li><span class="sn">5.2.1</span>Raqamni kiritish va OTP ni tasdiqlash. Foydalanuvchi mobil telefon raqamini koʻrsatadi va uni bir martalik parol (OTP) bilan tasdiqlaydi (uchtagacha kiritish urinishiga yoʻl qoʻyiladi).</li>
+            <li><span class="sn">5.2.2</span>Foydalanuvchini qidirish. Platforma «ANOR-ID» maʼlumotlar bazasida Foydalanuvchini telefon raqami boʻyicha qidiradi. Agar Foydalanuvchi maʼlumotlar bazasida topilmasa, roʻyxatdan oʻtkazish tartibi boshlanadi.</li>
+            <li><span class="sn">5.2.3</span>Roʻyxatdan oʻtkazish. Foydalanuvchi tugʻilgan sanasi va JShShIR ni koʻrsatadi hamda shaxsga doir maʼlumotlarni qayta ishlashning barcha qoidalariga rozilik beradi. Operator shaxsga doir maʼlumotlarning barqaror birikmasini xeshlashni amalga oshiradi, xeshlash natijasini saqlaydi va hisob yozuvini yaratadi. Foydalanuvchi parol belgilaydi, u xeshlangan koʻrinishda saqlanadi.</li>
+            <li><span class="sn">5.2.4</span>«MyID» da sessiyani ishga tushirish. Operator «MyID» davlat tizimida identifikatsiya sessiyasini ochadi.</li>
+            <li><span class="sn">5.2.5</span>Biometrik verifikatsiya. Foydalanuvchi «MyID» tizimiga yoʻnaltiriladi va bevosita «MyID» tizimida yuz tasviri boʻyicha identifikatsiyadan oʻtadi (yuz surati olinadi va muvofiqlik tekshiriladi).</li>
+            <li><span class="sn">5.2.6</span>Maʼlumotlarni olish va keshlash. Operator Foydalanuvchining shaxsga doir maʼlumotlarini «MyID» tizimidan oladi va ularni vaqtinchalik saqlash joyida (keshda) saqlaydi.</li>
+            <li><span class="sn">5.2.7</span>Hamkorga uzatish. Hamkor Foydalanuvchining unga ruxsat etilgan shaxsga doir maʼlumotlarini (shu jumladan JShShIR, FISh, telefon raqami, pasport maʼlumotlarini) Hamkorning ilovasida (servisida) Foydalanuvchini tasdiqlash va hujjatlarni shakllantirish uchun zarur boʻlgan hajmda oladi.</li>
+            <li><span class="sn">5.2.8</span>Keshni tozalash. Maʼlumotlar Hamkorga uzatilganidan soʻng Foydalanuvchining shaxsga doir maʼlumotlari mavjud kesh tozalanadi; Operator shaxsga doir maʼlumotlarni saqlamaydi.</li>
+          </ol>
+          <p class="clause"><span class="cn">5.3.</span> Ilgari roʻyxatdan oʻtgan Foydalanuvchini takroriy avtorizatsiya qilish tartibi:</p>
+          <ol class="steps">
+            <li><span class="sn">5.3.1</span>Foydalanuvchi mobil telefon raqamini koʻrsatadi va uni bir martalik parol (OTP) bilan tasdiqlaydi.</li>
+            <li><span class="sn">5.3.2</span>Foydalanuvchi parolni kiritadi va tizimda autentifikatsiyadan oʻtadi.</li>
+            <li><span class="sn">5.3.3</span>Yangi Hamkor uchun shaxsni takroriy tasdiqlashda «MyID» tizimida soddalashtirilgan identifikatsiya (yuz tasviri boʻyicha muvofiqlikni tekshirish) va shaxsga doir maʼlumotlar xeshlash natijalarini solishtirish shaxsga doir maʼlumotlarning toʻliq hajmini takroran soʻramagan holda oʻtkazilishi mumkin.</li>
+          </ol>
+          <p class="clause"><span class="cn">5.4.</span> Foydalanuvchining topshirigʻiga koʻra boshqa Hamkorlar bilan maʼlumot almashish tartibi. Foydalanuvchining «ANOR-ID» ilovasida bildiriladigan topshirigʻiga koʻra Operator Foydalanuvchi ilgari oʻz shaxsga doir maʼlumotlarini taqdim etgan Hamkorlarga soʻrovlar yuboradi, ulardan dolzarb shaxsga doir maʼlumotlarni oladi, zarur boʻlganda ularni solishtirishni (shu jumladan nazorat summalari(Checksum) boʻyicha) oʻtkazadi va dolzarb shaxsga doir maʼlumotlarni Foydalanuvchi identifikatsiyadan oʻtishni istagan Hamkorga uzatadi. Foydalanuvchining alohida topshirigʻiga koʻra Operator Foydalanuvchining Hamkorlardagi shaxsga doir maʼlumotlarini yangilashni (dolzarblashtirishni) amalga oshiradi. Bunday harakatlar faqat Foydalanuvchining roziligi va topshirigʻi boʻyicha bajariladi.</p>
+          <p class="clause"><span class="cn">5.5.</span> Shaxsga doir maʼlumotlarni uzatishga Foydalanuvchining roziligi bilan davlat va boshqa xizmatlarni avtomatlashtirilgan tizimlar orqali koʻrsatish maqsadida yoʻl qoʻyiladi. Operator Foydalanuvchining shaxsga doir maʼlumotlarini ushbu Siyosatning 3-bandida koʻrsatilgan hajmda oluvchilarning quyidagi toifalariga uzatishga haqli:</p>
+          <ul class="bullets">
+            <li>«MyID» davlat tizimi va vakolatli davlat organiga — Foydalanuvchini identifikatsiya qilish va biometrik identifikatsiya qilish uchun;</li>
+            <li>ANOR TECH Hamkorlariga — ularning ilovalarida Foydalanuvchini roʻyxatdan oʻtkazish, identifikatsiya qilish va tasdiqlash, hujjatlarni (shartnomalarni) shakllantirish, shuningdek Foydalanuvchining topshirigʻiga koʻra shaxsga doir maʼlumotlarni olish va yangilash uchun;</li>
+            <li>davlat organlariga — Oʻzbekiston Respublikasi qonunchiligida nazarda tutilgan hollarda va tartibda.</li>
+          </ul>
+          <p class="clause"><span class="cn">5.6.</span> Shaxsga doir maʼlumotlarni oluvchilar olingan axborotdan faqat u taqdim etilgan maqsadlarda foydalanadilar hamda uning maxfiyligi va himoyasini Oʻzbekiston Respublikasi qonunchiligiga muvofiq taʼminlashlari shart.</p>
+          <p class="clause"><span class="cn">5.7.</span> Operator Foydalanuvchining shaxsga doir maʼlumotlarini Oʻzbekiston Respublikasi hududidan tashqariga transchegaraviy uzatishni amalga oshirmaydi. Bunday uzatish faqat Foydalanuvchining roziligi mavjud boʻlganda va (yoki) Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonunida nazarda tutilgan boshqa shartlarga rioya qilinganda amalga oshirilishi mumkin.</p>
+        </section>
+        <section class="sec" id="uz-s6" data-n="6" aria-labelledby="uz-s6-h">
+          <h2 id="uz-s6-h"><span class="num" aria-hidden="true">6</span><span>Shaxsga doir maʼlumotlarni oʻzgartirish, yangilash, oʻchirish va ularga kirish</span></h2>
+          <p class="clause"><span class="cn">6.1.</span> Foydalanuvchiga oʻzi taqdim etgan maʼlumotlarni Platformaning funksional imkoniyatlari doirasida oʻzgartirish (yangilash, toʻldirish) yoki oʻchirish imkoniyati taqdim etiladi. Foydalanuvchining Hamkorlardagi shaxsga doir maʼlumotlarini yangilash (dolzarblashtirish) Operator tomonidan faqat Foydalanuvchining «ANOR-ID» ilovasida bildiriladigan topshirigʻiga koʻra amalga oshiriladi.</p>
+          <p class="clause"><span class="cn">6.2.</span> Foydalanuvchi shaxsga doir maʼlumotlarni qayta ishlashga bergan rozilikni u berilgan shaklda yoxud yozma shaklda, shu jumladan ushbu Siyosatning 9-boʻlimida koʻrsatilgan bogʻlanish maʼlumotlari boʻyicha Operatorga yuborilgan elektron hujjat koʻrinishida qaytarib olishga haqli. Rozilikni qaytarib olish Platformadan xkeyinchalik foydalanish imkoniyatini cheklaydi.</p>
+          <p class="clause"><span class="cn">6.3.</span> Kirish (maʼlumot olish) huquqi. Foydalanuvchi Operatordan quyidagilar toʻgʻrisida maʼlumot soʻrashga haqli:</p>
+          <ul class="bullets">
+            <li>uning shaxsga doir maʼlumotlarini qayta ishlash maqsadlari;</li>
+            <li>qayta ishlanadigan shaxsga doir maʼlumotlar toifalari;</li>
+            <li>uning shaxsga doir maʼlumotlari uzatilgan yoki uzatiladigan oluvchilar toifalari («MyID» tizimi, Hamkorlar);</li>
+            <li>maʼlumotlarni saqlash muddati yoki uni belgilash mezonlari;</li>
+            <li>Operatorning nomi va joylashgan (pochta) manzili, shuningdek shaxsga doir maʼlumotlarga kirish huquqiga ega shaxslar;</li>
+            <li>shaxsga doir maʼlumotlarning olinish manbasi;</li>
+            <li>Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuni 30-moddasida nazarda tutilgan huquqlarni amalga oshirish tartibi;</li>
+            <li>amalga oshirilgan yoki taxmin qilinayotgan transchegaraviy uzatish (mavjud boʻlganda).</li>
+          </ul>
+          <p class="clause"><span class="cn">6.4.</span> Agar Platforma funksionali bunday imkoniyatni taqdim etmasa, tegishli maʼlumot (nusxa) Operator tomonidan yozma shaklda yoki boshqa aloqa vositalari orqali taqdim etiladi. Operatorda ariza beruvchining shaxsiga nisbatan asosli shubhalar mavjud boʻlganda, Operator shaxsni tasdiqlash uchun qoʻshimcha maʼlumotlarni soʻrashga haqli.</p>
+          <p class="clause"><span class="cn">6.5.</span> Shaxsga doir maʼlumotlarni oʻzgartirish va toʻldirish Operator tomonidan Foydalanuvchining murojaati asosida shunday murojaat kelib tushgan paytdan eʼtiboran 3 (uch) kundan kechiktirmay amalga oshiriladi; haqiqatga mos kelmaydigan maʼlumotlar zudlik bilan oʻzgartiriladi va toʻldiriladi. Shaxsga doir maʼlumotlarni qayta ishlashga taalluqli maʼlumotni taqdim etishni rad etish toʻgʻrisidagi xabarnoma Foydalanuvchiga 10 (oʻn) kun ichida yozma shaklda yuboriladi.</p>
+          <p class="clause"><span class="cn">6.6.</span> Foydalanuvchining huquqlari. Foydalanuvchi ilgari bergan rozilikni qaytarib olishga, oʻzining shaxsga doir maʼlumotlarini qayta ishlashga qonuniy asoslarda eʼtiroz bildirishga, shuningdek shaxsga doir maʼlumotlari toʻliq boʻlmagan, eskirgan, noaniq, noqonuniy olingan yoki qayta ishlash maqsadlari uchun zarur boʻlmagan taqdirda Operatordan ularni qayta ishlashni vaqtincha toʻxtatib turishni talab qilishga haqli. Foydalanuvchi shuningdek ishonchsiz maʼlumotlarni tuzatishni, oʻzi haqida noqonuniy yoʻl bilan yigʻilgan yoki endi huquqiy asoslarga ega boʻlmagan maʼlumotlarni yoʻq qilishni talab qilishga haqli. Foydalanuvchi oʻz huquqlari va qonuniy manfaatlarini himoya qilish uchun vakolatli davlat organiga murojaat qilishga haqli.</p>
+          <p class="clause"><span class="cn">6.7.</span> Shaxsga doir maʼlumotlar oʻzgartirilganda yoki yoʻq qilinganda Operator qonunchilikda belgilangan doirada shaxsga doir maʼlumotlarni oluvchilarning har birini («MyID» tizimi, Hamkorlar) ularning oʻzgartirilgani yoki yoʻq qilingani toʻgʻrisida xabardor qiladi, bundan bu imkonsiz boʻlgan yoki nomutanosib kuch sarflashni talab qiladigan hollar mustasno.</p>
+        </section>
+        <section class="sec" id="uz-s7" data-n="7" aria-labelledby="uz-s7-h">
+          <h2 id="uz-s7-h"><span class="num" aria-hidden="true">7</span><span>Shaxsga doir maʼlumotlarni himoya qilish choralari</span></h2>
+          <p class="clause"><span class="cn">7.1.</span> Operator Foydalanuvchilarning shaxsga doir maʼlumotlarini Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuniga va boshqa normativ-huquqiy hujjatlarga muvofiq qayta ishlaydi va himoya qiladi.</p>
+          <p class="clause"><span class="cn">7.2.</span> Shaxsga doir maʼlumotlarning maxfiyligi Operator tomonidan toʻliq hajmda taʼminlanadi. Maʼlumotlarni ruxsatsiz yoki tasodifiy kirish, oʻchirish, oʻzgartirish, bloklash, nusxalash va tarqatishdan himoya qilish uchun zarur tashkiliy va texnik choralar qoʻllaniladi, jumladan maʼlumotlarni saqlash va uzatish chogʻida shifrlash, parol va shaxsga doir maʼlumotlar xeshlash natijalarini faqat xeshlangan koʻrinishda saqlash, shuningdek maʼlumotlar Hamkorga uzatilganidan soʻng keshni oʻz vaqtida tozalash va qayta ishlash maqsadlariga erishilganidan soʻng shaxsga doir maʼlumotlarni saqlashdan voz kechish.</p>
+          <p class="clause"><span class="cn">7.3.</span> «MyID» orqali shaxsni tasdiqlashda ishlatiladigan biometrik maʼlumotlar Oʻzbekiston Respublikasi qonunchiligiga muvofiq vakolatli davlat organining Oʻzbekiston Respublikasi hududidagi serverlarida qayta ishlanadi va saqlanadi; Operator bunday maʼlumotlarni saqlamaydi.</p>
+          <p class="clause"><span class="cn">7.4.</span> Shaxsga doir maʼlumotlarga kirish faqat Operatorning vakolatli xodimlariga va ushbu Siyosatda nazarda tutilgan maqsadlarda maʼlumotlarni qayta ishlash zarur boʻlgan oluvchilarga, ular maxfiylik rejimiga rioya qilgan taqdirda taqdim etiladi.</p>
+          <p class="clause"><span class="cn">7.5.</span> Operator Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuniga muvofiq shaxsga doir maʼlumotlarni qayta ishlash va himoya qilishni tashkil etish uchun masʼul tarkibiy boʻlinma yoki mansabdor shaxsni belgilaydi.</p>
+          <p class="clause"><span class="cn">7.6.</span> Oʻzbekiston Respublikasi hududida majburiy saqlanishi lozim boʻlgan shaxsga doir maʼlumotlar bazalari Operator tomonidan Oʻzbekiston Respublikasining «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonunida belgilangan tartibda Shaxsga doir maʼlumotlar bazalarining davlat reyestrida roʻyxatdan oʻtkaziladi.</p>
+          <p class="clause"><span class="cn">7.7.</span> Shaxsga doir maʼlumotlar ularni qayta ishlash maqsadiga erishilganda, Foydalanuvchi rozilikni qaytarib olganda, rozilikda belgilangan qayta ishlash muddati tugaganda, shuningdek sud qarori qonuniy kuchga kirganda yoʻq qilinishi lozim.</p>
+        </section>
+        <section class="sec" id="uz-s8" data-n="8" aria-labelledby="uz-s8-h">
+          <h2 id="uz-s8-h"><span class="num" aria-hidden="true">8</span><span>Siyosatga oʻzgartirishlar kiritish va qoʻllaniladigan qonunchilik</span></h2>
+          <p class="clause"><span class="cn">8.1.</span> Operator ushbu Siyosatga bir tomonlama tartibda oʻzgartirishlar kiritishga haqli. Foydalanuvchilar muhim oʻzgartirishlar toʻgʻrisida Platforma yoki boshqa aloqa kanallari orqali oʻzgartirishlar kiritilgan paytdan eʼtiboran 3 (uch) ish kuni ichida xabardor qilinadi.</p>
+          <p class="clause"><span class="cn">8.2.</span> Yangilangan Siyosatga rozi boʻlmagan taqdirda Foydalanuvchi Platformadan foydalanishni zudlik bilan toʻxtatish va shaxsga doir maʼlumotlarni qayta ishlashga rozilikni qaytarib olish toʻgʻrisida xabar yuborish majburiyatini oladi.</p>
+          <p class="clause"><span class="cn">8.3.</span> Ushbu Siyosat va Foydalanuvchi bilan Operator oʻrtasidagi barcha munosabatlar Oʻzbekiston Respublikasi qonunchiligi bilan tartibga solinadi.</p>
+          <p class="clause"><span class="cn">8.4.</span> Ushbu Siyosat rus, ingliz va oʻzbek tillarida eʼlon qilingan. Til versiyalari oʻrtasida tafovutlar yoki qarama-qarshiliklar yuzaga kelgan taqdirda Siyosatning rus tilida bayon etilgan matni ustuvor kuchga ega.</p>
+        </section>
+        <section class="sec" id="uz-s9" data-n="9" aria-labelledby="uz-s9-h">
+          <h2 id="uz-s9-h"><span class="num" aria-hidden="true">9</span><span>Foydalanuvchilar bilan oʻzaro munosabatlar va bogʻlanish maʼlumotlari</span></h2>
+          <p class="clause"><span class="cn">9.1.</span> Shaxsga doir maʼlumotlarni qayta ishlash va ushbu Siyosat bilan bogʻliq masalalar boʻyicha Foydalanuvchi Operatorga quyidagi rekvizitlar orqali murojaat qilishi mumkin:</p>
+          <dl class="contacts">
+            <dt>Operator</dt><dd>«ANOR TECH» MChJ</dd>
+            <dt>Manzil</dt><dd>100047, Oʻzbekiston Respublikasi, Toshkent sh., Yashnobod tumani, Shahrisabz koʻchasi, 85-uy</dd>
+            <dt>Elektron pochta manzili</dt><dd><a href="mailto:info@anortech.uz">info@anortech.uz</a></dd>
+            <dt>Telefon</dt><dd><a href="tel:+998910133580">+998 91 013 35 80</a></dd>
+          </dl>
+        </section>
+      </article>
+    </main>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Anor ID">
+      <img class="logo-white" src="svg/anorid-logo-mono-white.svg" alt="" width="34" height="34">
+      <span>Anor ID</span>
+    </a>
+    <div class="meta">
+      <span data-l="en">© <span data-year>2026</span> ANOR TECH LLC</span>
+      <span data-l="ru">© <span data-year>2026</span> ООО «ANOR TECH»</span>
+      <span data-l="uz">© <span data-year>2026</span> «ANOR TECH» MChJ</span>
+      <a href="mailto:info@anortech.uz">info@anortech.uz</a>
+      <a href="tel:+998910133580">+998 91 013 35 80</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function () {
+  var LANGS = ['en', 'ru', 'uz'];
+  var UI = {"ru": {"title": "Политика конфиденциальности — ANOR-ID", "top": "Наверх"}, "en": {"title": "Privacy Policy — ANOR-ID", "top": "Back to top"}, "uz": {"title": "Maxfiylik siyosati — ANOR-ID", "top": "Yuqoriga"}};
+  var root = document.documentElement;
+  var topbar = document.getElementById('topbar');
+  var hero = document.getElementById('top');
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var desktop = window.matchMedia('(min-width: 1024px)');
+  var spy = null;
+  var currentSection = 0;
+
+  function active() { return root.getAttribute('data-active'); }
+
+  function setLang(lang, opts) {
+    opts = opts || {};
+    if (LANGS.indexOf(lang) < 0) return;
+    var keep = currentSection;
+    root.setAttribute('data-active', lang);
+    root.lang = lang;
+    document.title = UI[lang].title;
+    toTop.setAttribute('aria-label', UI[lang].top);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+    });
+    try { localStorage.setItem('anorid-policy-lang', lang); } catch (e) {}
+    if (!opts.initial) {
+      try {
+        var url = new URL(location.href);
+        url.searchParams.set('lang', lang);
+        url.hash = '';
+        history.replaceState(null, '', url.toString());
+      } catch (e) {}
+      /* stay on the same section after switching language */
+      if (keep > 0) {
+        var target = document.getElementById(lang + '-s' + keep);
+        if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    }
+    syncToc();
+    watchSections();
+  }
+
+  function syncToc() {
+    document.querySelectorAll('.toc').forEach(function (t) { t.open = desktop.matches; });
+  }
+
+  function watchSections() {
+    if (!('IntersectionObserver' in window)) return;
+    if (spy) spy.disconnect();
+    var lang = active();
+    var links = document.querySelectorAll('.toc[data-l="' + lang + '"] a');
+    var sections = document.querySelectorAll('.doc[data-l="' + lang + '"] .sec');
+    spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          currentSection = +e.target.getAttribute('data-n');
+          links.forEach(function (a) {
+            a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id));
+          });
+        }
+      });
+    }, { rootMargin: '-' + (topbar.offsetHeight + 8) + 'px 0px -70% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY || window.pageYOffset;
+      topbar.classList.toggle('solid', y > hero.offsetHeight - topbar.offsetHeight - 24);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      toTop.classList.toggle('show', y > 700);
+      if (y < hero.offsetHeight / 2) {
+        currentSection = 0;
+        document.querySelectorAll('.toc a[aria-current="true"]').forEach(function (a) { a.setAttribute('aria-current', 'false'); });
+      }
+      ticking = false;
+    });
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+  });
+  document.querySelectorAll('.toc a').forEach(function (a) {
+    a.addEventListener('click', function () { if (!desktop.matches) a.closest('details').open = false; });
+  });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  if (desktop.addEventListener) desktop.addEventListener('change', syncToc);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  setLang(active(), { initial: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
