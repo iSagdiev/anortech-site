@@ -27,6 +27,6 @@ anortech-site/
 `https://<ваш-username>.github.io/anortech-site/`
 
 ## Контакты
-- Email: anortech@yandex.com
+- Email: info@anortech.uz
 - Телефон: +998 91 013 35 80
 - Офис: г. Ташкент, Яшнабадский район, ул. Шахрисабз, дом 85
